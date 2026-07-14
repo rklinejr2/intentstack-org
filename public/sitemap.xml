@@ -24,7 +24,7 @@
   </url><url>
     <loc>http://localhost:1313/docs/specification/7-interface-types/</loc>
   </url><url>
-    <loc>http://localhost:1313/docs/specification/8-seven-layers/</loc>
+    <loc>http://localhost:1313/docs/specification/8-four-layers/</loc>
   </url><url>
     <loc>http://localhost:1313/docs/specification/9-fractal-governance/</loc>
   </url><url>
@@ -38,6 +38,8 @@
   </url><url>
     <loc>http://localhost:1313/docs/specification/annex-b/</loc>
   </url><url>
+    <loc>http://localhost:1313/docs/specification/annex-c/</loc>
+  </url><url>
     <loc>http://localhost:1313/about/</loc>
   </url><url>
     <loc>http://localhost:1313/categories/</loc>
@@ -45,6 +47,10 @@
     <loc>http://localhost:1313/docs/</loc>
   </url><url>
     <loc>http://localhost:1313/engage/</loc>
+  </url><url>
+    <loc>http://localhost:1313/spec/2026-04-01/</loc>
+  </url><url>
+    <loc>http://localhost:1313/spec/</loc>
   </url><url>
     <loc>http://localhost:1313/tags/</loc>
   </url><url>

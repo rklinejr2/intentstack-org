@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="noindex, nofollow" />
+  <link rel="icon shortcut" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" id="favicon-svg" />
+<link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+<link fetchpriority="low" href="/site.webmanifest" rel="manifest" />
+<title>Annex C — Structural Foundations – The Intent Stack</title>
+  <meta name="description" content="Annex C — Structural Foundations (Informative)
+This annex documents the structural analysis underlying the specification’s claims about primitive necessity, Boundaries monotonicity, cascade behavior, and Intent unification. The findings reported here were produced through independent convergence analysis — a methodology in which multiple AI agents, working under analytical isolation from different theoretical traditions, independently analyze the same structural questions. The results provide evidence that the specification’s structural claims are forced by the governance delegation problem itself, not imposed by any single analytical framework." /><link rel="canonical" href="http://localhost:1313/docs/specification/annex-c/" itemprop="url" />
+
+<meta property="og:title" content="Annex C — Structural Foundations">
+<meta
+  property="og:description"
+  content="
+    
+      Annex C — Structural Foundations
+    (Informative)
+This annex documents the structural analysis underlying the specification&rsquo;s claims about primitive necessity, Boundaries monotonicity, cascade behavior, and Intent unification. The findings reported here were produced through independent convergence analysis — a methodology in which multiple AI agents, working under analytical isolation from different theoretical traditions, independently analyze the same structural questions. The results provide evidence that the specification&rsquo;s structural claims are forced by the governance delegation problem itself, not imposed by any single analytical framework.
+    
+  ">
+<meta
+  property="og:type"
+  content="
+    article
+  ">
+<meta property="og:url" content="http://localhost:1313/docs/specification/annex-c/"><meta property="article:section" content="docs">
+
+
+
+
+  <meta itemprop="name" content="Annex C — Structural Foundations">
+  <meta itemprop="description" content="Annex C — Structural Foundations (Informative)
+This annex documents the structural analysis underlying the specification’s claims about primitive necessity, Boundaries monotonicity, cascade behavior, and Intent unification. The findings reported here were produced through independent convergence analysis — a methodology in which multiple AI agents, working under analytical isolation from different theoretical traditions, independently analyze the same structural questions. The results provide evidence that the specification’s structural claims are forced by the governance delegation problem itself, not imposed by any single analytical framework.">
+  <meta itemprop="wordCount" content="4543">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Annex C — Structural Foundations">
+  <meta name="twitter:description" content="Annex C — Structural Foundations (Informative)
+This annex documents the structural analysis underlying the specification’s claims about primitive necessity, Boundaries monotonicity, cascade behavior, and Intent unification. The findings reported here were produced through independent convergence analysis — a methodology in which multiple AI agents, working under analytical isolation from different theoretical traditions, independently analyze the same structural questions. The results provide evidence that the specification’s structural claims are forced by the governance delegation problem itself, not imposed by any single analytical framework.">
+<link href="/css/compiled/main.css" rel="stylesheet" />
+    <link href="/css/variables.css" rel="stylesheet" />
+    <link href="/css/custom.css" rel="stylesheet" />
+
+  
+<script src="/js/main-head.js" integrity=""></script>
+
+  
+  
+  
+<script async src="https://plausible.io/js/pa-MojjQT8LNDHDyTVDL96Jh.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</head>
+<body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">Skip to content</a><div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:bg-transparent hx:print:hidden">
+  <div
+    class="hextra-nav-container-blur hx:pointer-events-none hx:absolute hx:z-[-1] hx:h-full hx:w-full hx:bg-white hx:dark:bg-dark hx:shadow-[0_2px_4px_rgba(0,0,0,.02),0_1px_0_rgba(0,0,0,.06)] hx:contrast-more:shadow-[0_0_0_1px_#000] hx:dark:shadow-[0_-1px_0_rgba(255,255,255,.1)_inset] hx:contrast-more:dark:shadow-[0_0_0_1px_#fff]"
+  ></div>
+
+  <nav class="hextra-max-navbar-width hx:mx-auto hx:flex hx:items-center hx:justify-end hx:gap-2 hx:h-16 hx:px-6">
+    <a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="/">
+    <span class="hx:mr-2 hx:font-extrabold hx:inline hx:select-none">The Intent Stack</span>
+</a>
+<a
+  title=""
+  href="/docs/specification"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:font-medium"
+><span class="hx:text-center">Specification</span>
+</a><a
+  title=""
+  href="/docs/glossary"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Glossary</span>
+</a><a
+  title=""
+  href="/docs/diagrams"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Diagrams</span>
+</a><a
+  title=""
+  href="/docs/positioning"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Positioning</span>
+</a><a
+  title=""
+  href="/about"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">About</span>
+</a><a
+  title=""
+  href="/engage"
+  
+  class="hx:text-sm hx:contrast-more:text-gray-700 hx:contrast-more:dark:text-gray-100 hx:relative hx:-ml-2 hx:hidden hx:whitespace-nowrap hx:p-2 hx:md:inline-flex hx:items-center hx:gap-1 hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200"
+><span class="hx:text-center">Engage</span>
+</a><div class="hextra-search-wrapper hx:relative hx:md:w-64">
+  <div class="hx:relative hx:flex hx:items-center hx:text-gray-900 hx:contrast-more:text-gray-800 hx:dark:text-gray-300 hx:contrast-more:dark:text-gray-300">
+    <input
+      placeholder="Search..."
+      aria-label="Search..."
+      class="hextra-search-input hx:hextra-focus-visible hx:block hx:w-full hx:appearance-none hx:rounded-lg hx:px-3 hx:py-2 hx:transition-colors hx:text-base hx:leading-tight hx:md:text-sm hx:bg-black/[.05] hx:dark:bg-gray-50/10 hx:focus-visible:bg-white hx:dark:focus-visible:bg-dark hx:placeholder:text-gray-500 hx:dark:placeholder:text-gray-400 hx:contrast-more:border hx:contrast-more:border-current"
+      type="search"
+      autocomplete="off"
+      value=""
+      spellcheck="false"
+    />
+    <kbd
+      class="hx:absolute hx:my-1.5 hx:select-none hx:ltr:right-1.5 hx:rtl:left-1.5 hx:h-5 hx:rounded-sm hx:bg-white hx:px-1.5 hx:font-mono hx:text-[10px] hx:font-medium hx:text-gray-500 hx:border hx:border-gray-200 hx:dark:border-gray-100/20 hx:dark:bg-dark/50 hx:contrast-more:border-current hx:contrast-more:text-current hx:contrast-more:dark:border-current hx:items-center hx:gap-1 hx:transition-opacity hx:pointer-events-none hx:hidden hx:sm:flex"
+    >
+      CTRL K
+    </kbd>
+  </div>
+
+  <div>
+    <ul
+      class="hextra-search-results hextra-scrollbar hx:hidden hx:border hx:border-gray-200 hx:bg-white hx:text-gray-100 hx:dark:border-neutral-800 hx:dark:bg-neutral-900 hx:absolute hx:top-full hx:z-20 hx:mt-2 hx:overflow-auto hx:overscroll-contain hx:rounded-xl hx:py-2.5 hx:shadow-xl hx:max-h-[min(calc(50vh-11rem-env(safe-area-inset-bottom)),400px)] hx:md:max-h-[min(calc(100vh-5rem-env(safe-area-inset-bottom)),400px)] hx:inset-x-0 hx:ltr:md:left-auto hx:rtl:md:right-auto hx:contrast-more:border hx:contrast-more:border-gray-900 hx:contrast-more:dark:border-gray-50 hx:w-screen hx:min-h-[100px] hx:max-w-[min(calc(100vw-2rem),calc(100%+20rem))]"
+      aria-label="Search results"
+      style="transition: max-height 0.2s ease 0s;"
+    ></ul>
+    <div class="hextra-search-status hx:sr-only" aria-live="polite" role="status"></div>
+  </div>
+</div>
+<button type="button" aria-label="Menu" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:-mr-2 hx:rounded-sm hx:p-2 hx:active:bg-gray-400/20 hx:md:hidden hx:hextra-focus-visible-inset"><svg height=24 fill="none" viewBox="0 0 24 24" stroke="currentColor"><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8H20"></path></g><g><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16H20"></path></g></svg></button>
+  </nav>
+</div>
+
+  <div class='hx:mx-auto hx:flex hextra-max-page-width'>
+    <aside class="hextra-sidebar-container hx:flex hx:flex-col hx:print:hidden hx:md:top-16 hx:md:shrink-0 hx:md:w-64 hx:md:self-start hx:max-md:[transform:translate3d(0,-100%,0)] hx:md:sticky">
+    <div class="hx:px-4 hx:pt-4 hx:md:hidden">
+      <div class="hextra-search-wrapper hx:relative hx:md:w-64">
+  <div class="hx:relative hx:flex hx:items-center hx:text-gray-900 hx:contrast-more:text-gray-800 hx:dark:text-gray-300 hx:contrast-more:dark:text-gray-300">
+    <input
+      placeholder="Search..."
+      aria-label="Search..."
+      class="hextra-search-input hx:hextra-focus-visible hx:block hx:w-full hx:appearance-none hx:rounded-lg hx:px-3 hx:py-2 hx:transition-colors hx:text-base hx:leading-tight hx:md:text-sm hx:bg-black/[.05] hx:dark:bg-gray-50/10 hx:focus-visible:bg-white hx:dark:focus-visible:bg-dark hx:placeholder:text-gray-500 hx:dark:placeholder:text-gray-400 hx:contrast-more:border hx:contrast-more:border-current"
+      type="search"
+      autocomplete="off"
+      value=""
+      spellcheck="false"
+    />
+    <kbd
+      class="hx:absolute hx:my-1.5 hx:select-none hx:ltr:right-1.5 hx:rtl:left-1.5 hx:h-5 hx:rounded-sm hx:bg-white hx:px-1.5 hx:font-mono hx:text-[10px] hx:font-medium hx:text-gray-500 hx:border hx:border-gray-200 hx:dark:border-gray-100/20 hx:dark:bg-dark/50 hx:contrast-more:border-current hx:contrast-more:text-current hx:contrast-more:dark:border-current hx:items-center hx:gap-1 hx:transition-opacity hx:pointer-events-none hx:hidden hx:sm:flex"
+    >
+      CTRL K
+    </kbd>
+  </div>
+
+  <div>
+    <ul
+      class="hextra-search-results hextra-scrollbar hx:hidden hx:border hx:border-gray-200 hx:bg-white hx:text-gray-100 hx:dark:border-neutral-800 hx:dark:bg-neutral-900 hx:absolute hx:top-full hx:z-20 hx:mt-2 hx:overflow-auto hx:overscroll-contain hx:rounded-xl hx:py-2.5 hx:shadow-xl hx:max-h-[min(calc(50vh-11rem-env(safe-area-inset-bottom)),400px)] hx:md:max-h-[min(calc(100vh-5rem-env(safe-area-inset-bottom)),400px)] hx:inset-x-0 hx:ltr:md:left-auto hx:rtl:md:right-auto hx:contrast-more:border hx:contrast-more:border-gray-900 hx:contrast-more:dark:border-gray-50 hx:w-screen hx:min-h-[100px] hx:max-w-[min(calc(100vw-2rem),calc(100%+20rem))]"
+      aria-label="Search results"
+      style="transition: max-height 0.2s ease 0s;"
+    ></ul>
+    <div class="hextra-search-status hx:sr-only" aria-live="polite" role="status"></div>
+  </div>
+</div>
+
+    </div><div class="hextra-scrollbar hx:overflow-y-auto hx:overflow-x-hidden hx:p-4 hx:grow hx:md:h-[calc(100vh-var(--navbar-height)-var(--menu-height))]">
+    <ul class="hx:flex hx:flex-col hx:gap-1 hx:md:hidden">
+      
+      
+          <li class="open"><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:ltr:pr-8 hx:rtl:pl-8
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/specification/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Specification</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="true"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div><div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
+        <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/specification/1-scope/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Clause 1 — Scope</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/specification/2-conformance/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Clause 2 — Conformance</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/specification/3-normative-references/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Clause 3 — Normative References</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/specification/4-terms-and-definitions/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Clause 4 — Terms and Definitions</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/specification/5-intent-primitives/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Clause 5 — The Five Intent Primitives</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/specification/6-intent-sources/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Clause 6 — Four Intent Sources</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/specification/7-interface-types/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Clause 7 — Two Interface Types</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/specification/8-four-layers/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Clause 8 — The Four Governance Layers</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/specification/9-fractal-governance/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Clause 9 — The Fractal Governance Pattern</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/specification/10-trust-calibration/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Clause 10 — Trust Calibration</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/specification/11-tco/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Clause 11 — Transparent Conscientious Objection</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/specification/12-open-questions/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Clause 12 — Open Questions</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/specification/annex-a/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Annex A — Operational Evidence</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/specification/annex-b/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Annex B — Informative References</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col open"><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="true">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hextra-sidebar-active-item hx:bg-primary-100 hx:font-semibold hx:text-primary-800 hx:contrast-more:border hx:contrast-more:border-primary-500 hx:dark:bg-primary-400/10 hx:dark:text-primary-600 hx:contrast-more:dark:border-primary-500"
+      href="/docs/specification/annex-c/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Annex C — Structural Foundations</span>
+    </a>
+  </div>
+  
+    <ul class='hx:flex hx:flex-col hx:gap-1 hx:relative hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:dark:before:bg-neutral-800 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:pr-3 hx:rtl:before:right-0 hx:ltr:ml-3 hx:rtl:mr-3'><li>
+              <a
+                href="#annex-c--structural-foundations"
+                class="hx:flex hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [word-break:break-word] hx:cursor-pointer [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:contrast-more:border hx:gap-2 hx:before:opacity-25 hx:before:content-['#'] hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:text-gray-900 hx:contrast-more:dark:text-gray-50 hx:contrast-more:border-transparent hx:contrast-more:hover:border-gray-900 hx:contrast-more:dark:hover:border-gray-50"
+              >Annex C — Structural Foundations</a>
+            </li>
+          </ul>
+  
+              
+            </li></ul>
+      </div></li>
+          <li class=""><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/glossary/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Glossary</span>
+    </a>
+  </div></li>
+          <li class=""><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/diagrams/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Diagrams</span>
+    </a>
+  </div></li>
+          <li class=""><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/positioning/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Positioning</span>
+    </a>
+  </div></li>
+          <li class=""><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/about/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">About</span>
+    </a>
+  </div></li>
+          <li class=""><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/engage/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Engage</span>
+    </a>
+  </div></li>
+    </ul>
+
+    <ul class="hx:flex hx:flex-col hx:gap-1 hx:max-md:hidden">
+        
+          <li class="open"><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:ltr:pr-8 hx:rtl:pl-8
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/specification/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Intent Stack Governance Architecture Specification</span>
+    </a>
+      <button type="button" class="hextra-sidebar-collapsible-button hx:absolute hx:top-1/2 hx:-translate-y-1/2 hx:ltr:right-2 hx:rtl:left-2 hx:shrink-0 hx:cursor-pointer hx:p-0 hx:text-gray-500 hx:dark:text-neutral-400 hx:group-hover:text-gray-900 hx:dark:group-hover:text-gray-50 hx:group-data-[active=true]:text-primary-800 hx:group-data-[active=true]:dark:text-primary-600 hx:hextra-focus-visible-inset" aria-label="Toggle section" aria-expanded="true"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg></button>
+  </div><div class="hextra-sidebar-children hx:ltr:pr-0 hx:rtl:pl-0 hx:overflow-hidden">
+        <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/specification/1-scope/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Clause 1 — Scope</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/specification/2-conformance/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Clause 2 — Conformance</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/specification/3-normative-references/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Clause 3 — Normative References</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/specification/4-terms-and-definitions/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Clause 4 — Terms and Definitions</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/specification/5-intent-primitives/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Clause 5 — The Five Intent Primitives</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/specification/6-intent-sources/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Clause 6 — Four Intent Sources</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/specification/7-interface-types/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Clause 7 — Two Interface Types</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/specification/8-four-layers/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Clause 8 — The Four Governance Layers</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/specification/9-fractal-governance/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Clause 9 — The Fractal Governance Pattern</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/specification/10-trust-calibration/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Clause 10 — Trust Calibration</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/specification/11-tco/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Clause 11 — Transparent Conscientious Objection</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/specification/12-open-questions/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Clause 12 — Open Questions</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/specification/annex-a/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Annex A — Operational Evidence</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col "><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/specification/annex-b/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Annex B — Informative References</span>
+    </a>
+  </div>
+              
+            </li><li class="hx:flex hx:flex-col open"><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="true">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hextra-sidebar-active-item hx:bg-primary-100 hx:font-semibold hx:text-primary-800 hx:contrast-more:border hx:contrast-more:border-primary-500 hx:dark:bg-primary-400/10 hx:dark:text-primary-600 hx:contrast-more:dark:border-primary-500"
+      href="/docs/specification/annex-c/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Annex C — Structural Foundations</span>
+    </a>
+  </div>
+              
+            </li></ul>
+      </div></li>
+          <li class=""><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/glossary/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Glossary</span>
+    </a>
+  </div></li>
+          <li class=""><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/diagrams/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Diagrams</span>
+    </a>
+  </div></li>
+          <li class=""><div class="hextra-sidebar-item hx:group hx:relative hx:flex hx:items-center" data-active="false">
+    <a
+      class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:grow hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]
+      hx:hextra-focus-visible-inset
+        hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50"
+      href="/docs/positioning/"
+      
+    >
+      <span class="hx:min-w-0 [word-break:break-word]">Standards Positioning</span>
+    </a>
+  </div></li>
+        
+      </ul>
+    </div>
+  
+  
+    <div class="  hx:sticky hx:bottom-0 hx:max-h-(--menu-height) hx:bg-white hx:dark:bg-dark hx:mx-4 hx:py-4 hx:shadow-[0_-12px_16px_#fff] hx:flex hx:items-center hx:gap-2 hx:border-gray-200 hx:dark:border-neutral-800 hx:dark:shadow-[0_-12px_16px_#111] hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:shadow-none hx:border-t" data-toggle-animation="show"><div class="hx:flex hx:grow hx:flex-col"><div class="hx:flex hx:justify-items-start hx:group" data-theme="light">
+  <button
+    title="Change theme"
+    data-state="closed"
+    data-location="bottom"
+    class="hextra-theme-toggle hx:cursor-pointer hx:rounded-md hx:text-left hx:font-medium hx:h-7 hx:px-2 hx:text-xs hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:font-medium hx:text-gray-600 hx:transition-colors hx:dark:text-gray-400 hx:grow"
+    type="button"
+    aria-label="Change theme"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    <div class="hx:flex hx:items-center hx:gap-2 hx:capitalize"><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden">Light</span><svg height=12 class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><span class="hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden">Dark</span><svg height=12 class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"  fill="currentColor">
+  <path d="M 11.996094,2 C 6.4986225,2.0192368 2.03125,6.5024993 2.03125,12 c 0,5.497501 4.4673725,9.980763 9.964844,10 H 12 12.0039 c 5.497471,-0.01924 9.964844,-4.502499 9.964844,-10 0,-5.4975007 -4.467373,-9.9807632 -9.964844,-10 H 12 Z M 12,4 c 4.417218,0.017598 7.96875,3.5822356 7.96875,8 0,4.417764 -3.551532,7.982402 -7.96875,8 z" />
+</svg>
+<span class="hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden">System</span></div>
+  </button>
+  <ul
+    class="hextra-theme-toggle-options hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:rounded-lg hx:border hx:border-gray-200 hx:bg-white hx:p-1 hx:text-sm hx:shadow-lg hx:dark:border-neutral-700 hx:dark:bg-neutral-900"
+    style="position: fixed; inset: auto auto 0px 0px; margin: 0px; min-width: 100px;"
+    data-theme="light"
+    role="menu"
+  >
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="true"
+        tabindex="-1"
+        data-item="light"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Light
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="dark"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        Dark
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=light]:hidden hx:group-data-[theme=system]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+    <li role="none" class="hx:flex hx:flex-col">
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked="false"
+        tabindex="-1"
+        data-item="system"
+        class="hx:text-gray-700 hx:dark:text-gray-300 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:hover:bg-neutral-800 hx:dark:hover:text-gray-100 hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:transition-colors hx:ltr:pl-3 hx:ltr:pr-9 hx:rtl:pr-3 hx:rtl:pl-9 hx:text-left hx:w-full hx:bg-transparent hx:border-0"
+      >
+        System
+         <span class="hx:absolute hx:inset-y-0 hx:flex hx:items-center hx:ltr:right-3 hx:rtl:left-3 hx:group-data-[theme=dark]:hidden hx:group-data-[theme=light]:hidden"><svg height=1em width=1em xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      </button>
+    </li>
+  </ul>
+</div>
+</div></div></aside>
+    
+<nav class="hextra-toc hx:order-last hx:hidden hx:w-64 hx:shrink-0 hx:xl:block hx:print:hidden hx:px-4" aria-label="Table of contents">
+    <div class="hextra-scrollbar hx:sticky hx:top-16 hx:overflow-y-auto hx:pr-4 hx:pt-6 hx:text-sm [hyphens:auto] hx:max-h-[calc(100vh-var(--navbar-height)-env(safe-area-inset-bottom))] hx:ltr:-mr-4 hx:rtl:-ml-4"><p class="hx:mb-4 hx:font-semibold hx:tracking-tight">On this page</p><ul>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:font-medium hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#annex-c--structural-foundations">Annex C — Structural Foundations
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#c1-investigation-methodology">C.1 Investigation Methodology
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#c2-five-primitive-derivation">C.2 Five-Primitive Derivation
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#c3-boundaries-monotonicity">C.3 Boundaries Monotonicity
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#c4-cascade-shape-algebraic-characterization">C.4 Cascade Shape Algebraic Characterization
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#c5-intent-unification">C.5 Intent Unification
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#c6-machine-detectable-governance-violations">C.6 Machine-Detectable Governance Violations
+        </a>
+      </li>
+      <li class="hx:my-2 hx:scroll-my-6 hx:scroll-py-6">
+        <a class="hx:ltr:pl-4 hx:rtl:pr-4 hx:inline-block hx:rounded-sm hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-300 hx:contrast-more:text-gray-900 hx:contrast-more:underline hx:contrast-more:dark:text-gray-50 hx:w-full hx:wrap-break-word hx:hextra-focus-visible-inset" href="#c7-structural-predictions">C.7 Structural Predictions
+        </a>
+      </li></ul>
+      <div class="hx:mt-8 hx:border-t hx:bg-white hx:pt-8 hx:shadow-[0_-12px_16px_white] hx:dark:bg-dark hx:dark:shadow-[0_-12px_16px_#111] hx:sticky hx:bottom-0 hx:flex hx:flex-col hx:items-start hx:gap-2 hx:pb-8 hx:border-gray-200 hx:dark:border-neutral-800 hx:contrast-more:border-t hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:border-neutral-400">
+        <button id="backToTop" tabindex="-1" onClick="scrollUp();" class="hx:cursor-pointer hx:transition-all hx:duration-75 hx:opacity-0 hx:text-xs hx:font-medium hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-100 hx:contrast-more:text-gray-800 hx:contrast-more:dark:text-gray-50">
+          <span>Scroll to top</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" focusable="false" class="hx:inline hx:ltr:ml-1 hx:rtl:mr-1 hx:h-3.5 hx:w-3.5 hx:rounded-full hx:border hx:border-gray-500 hx:hover:border-gray-900 hx:dark:border-gray-400 hx:dark:hover:border-gray-100 hx:contrast-more:border-gray-800 hx:contrast-more:dark:border-gray-50">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+    <article class="hx:w-full hx:break-words hx:flex hx:min-h-[calc(100vh-var(--navbar-height))] hx:min-w-0 hx:justify-center hx:pb-8 hx:pr-[calc(env(safe-area-inset-right)-1.5rem)]">
+      <main id="content" class="hx:w-full hx:min-w-0 hextra-max-content-width hx:px-6 hx:pt-4 hx:md:px-12">
+        <div class="hx:mt-1.5 hx:flex hx:items-center hx:gap-1 hx:overflow-hidden hx:text-sm hx:text-gray-500 hx:dark:text-gray-400 hx:contrast-more:text-current">
+        <div class="hx:whitespace-nowrap hx:transition-colors hx:min-w-[24px] hx:overflow-hidden hx:text-ellipsis hx:hover:text-gray-900 hx:dark:hover:text-gray-100">
+          <a href="/docs/" class="hx:inline-block hx:rounded-sm hx:hextra-focus-visible-inset">Documentation</a>
+        </div><svg class="hx:w-3.5 hx:shrink-0 hx:rtl:-rotate-180" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        <div class="hx:whitespace-nowrap hx:transition-colors hx:min-w-[24px] hx:overflow-hidden hx:text-ellipsis hx:hover:text-gray-900 hx:dark:hover:text-gray-100">
+          <a href="/docs/specification/" class="hx:inline-block hx:rounded-sm hx:hextra-focus-visible-inset">Intent Stack Governance Architecture Specification</a>
+        </div><svg class="hx:w-3.5 hx:shrink-0 hx:rtl:-rotate-180" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg><div class="hx:whitespace-nowrap hx:transition-colors hx:font-medium hx:text-gray-700 hx:contrast-more:font-bold hx:contrast-more:text-current hx:dark:text-gray-100 hx:contrast-more:dark:text-current">Annex C — Structural Foundations</div>
+  </div>
+
+        <div class="content">
+          
+          <div class="hx:flex hx:flex-col hx:sm:flex-row hx:items-start hx:sm:items-center hx:sm:justify-between hx:gap-4 hx:mb-4">
+            <h1 class="hx:mb-0">Annex C — Structural Foundations</h1>
+            
+          </div>
+          
+          <h2>Annex C — Structural Foundations<span class="hx:absolute hx:-mt-20" id="annex-c--structural-foundations"></span>
+    <a href="#annex-c--structural-foundations" class="subheading-anchor" aria-label="Permalink for this section"></a></h2><p><em>(Informative)</em></p>
+<p>This annex documents the structural analysis underlying the specification&rsquo;s claims about primitive necessity, Boundaries monotonicity, cascade behavior, and Intent unification. The findings reported here were produced through independent convergence analysis — a methodology in which multiple AI agents, working under analytical isolation from different theoretical traditions, independently analyze the same structural questions. The results provide evidence that the specification&rsquo;s structural claims are forced by the governance delegation problem itself, not imposed by any single analytical framework.</p>
+<p>Nothing in this annex is normative. The normative requirements are established in the specification body (Clauses 1-12). This annex provides the evidentiary and analytical basis for those requirements. Where this annex describes structural properties, the corresponding normative language is in the referenced specification clause.</p>
+<h3>C.1 Investigation Methodology<span class="hx:absolute hx:-mt-20" id="c1-investigation-methodology"></span>
+    <a href="#c1-investigation-methodology" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The structural claims in this specification rest on a specific analytical methodology: <strong>independent convergence analysis under analytical isolation</strong>. This section describes the methodology in sufficient detail for independent replication.</p>
+<p><strong>Design principle.</strong> When a structural finding emerges from a single analytical framework, it may reflect the framework&rsquo;s assumptions rather than the problem&rsquo;s structure. When the same finding emerges independently from multiple unrelated frameworks, the convergence is evidence that the finding is forced by the problem. The methodology is designed to produce — or fail to produce — such convergence.</p>
+<p><strong>Analytical isolation protocol.</strong> Each agent in an investigation operates under strict isolation. Agents have no access to each other&rsquo;s work, outputs, or intermediate reasoning. Each agent is assigned a different theoretical tradition as its primary analytical lens. The investigation directive specifies the questions to answer and the acceptance criteria, but does not specify the expected answers. Agents are free to conclude that the specification&rsquo;s claims are wrong.</p>
+<p><strong>Multi-lens convergence design.</strong> Each investigation assigns at least three agents with different theoretical starting points — for example, differential geometry, category theory, and information theory; or deontic logic, network theory, and dynamical systems. The theoretical traditions are chosen to be genuinely independent: they share no common axioms, use different mathematical machinery, and approach governance from different conceptual foundations. The convergence signal is meaningful precisely because the starting points are unrelated.</p>
+<p><strong>Two-phase pattern.</strong> The investigations followed a two-phase structure. Phase 1 employed conceptual analysis: agents working from philosophy, network theory, and dynamical systems to establish qualitative characterizations and identify structural properties. Phase 2 employed mathematical formalization: agents working from differential geometry, category theory, and information theory to construct formal objects and derive quantitative claims. Phase 2 agents received the Phase 1 synthesis as input but were directed to test it independently — confirming, extending, or contradicting the Phase 1 findings based on their formal analysis.</p>
+<p><strong>Synthesis approach.</strong> After all agents in a phase complete their analyses, the investigation produces a synthesis that identifies convergences (findings where agents agree from independent reasoning), productive tensions (findings where agents disagree or emphasize different aspects), and open questions (findings that remain unresolved). The synthesis does not force consensus — genuine disagreements are preserved and reported.</p>
+<p><strong>Agent configuration.</strong> All agents in the investigations reported here were instances of Opus 4.6, operating under identical isolation constraints but different analytical directives. Each agent produced a complete analysis document. Total investigation scope: six agents across two phases (Phase 1: three conceptual analyses; Phase 2: three mathematical formalizations), producing ten deliverables including phase syntheses and a cross-phase integration.</p>
+<p><strong>What this methodology establishes.</strong> When multiple isolated agents, starting from genuinely independent theoretical traditions, converge on the same structural finding, the convergence is evidence that the finding is determined by the problem structure rather than by any particular analytical approach. The methodology cannot prove structural necessity in a mathematical sense — but it can establish that a claimed structure is robust across multiple independent analytical frameworks, which is the appropriate evidentiary standard for a specification claim.</p>
+<h3>C.2 Five-Primitive Derivation<span class="hx:absolute hx:-mt-20" id="c2-five-primitive-derivation"></span>
+    <a href="#c2-five-primitive-derivation" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The specification claims that five Intent Primitives constitute an irreducible set (§5.1) and that five is structurally necessary (§5.2). This section presents the evidence for that claim.</p>
+<p><strong>The generating principle.</strong> All seven derivations converge on a single generating principle: <strong>the structure of delegated judgment under authority</strong>. When an authority-holder delegates to a judgment-exercising agent, five independent questions must be answered: why this delegation exists (Purpose), how the agent should approach the work (Direction), what the agent must never do (Boundaries), what counts as success (End State), and what work is authorized (Key Tasks). These five questions are structurally independent — answering any four leaves the fifth unresolved — regardless of whether analyzed through logic, network theory, control theory, geometry, algebra, information theory, or operational practice.</p>
+<p><strong>Seven independent derivations.</strong> The following table summarizes how each of seven theoretical traditions, working from a different starting point, arrives at the same five-element decomposition. Each cell identifies the concept within that tradition that maps to the corresponding primitive:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Tradition</th>
+          <th>Purpose</th>
+          <th>Direction</th>
+          <th>Boundaries</th>
+          <th>End State</th>
+          <th>Key Tasks</th>
+          <th>Generating Principle</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Deontic logic</td>
+          <td>Teleological obligation</td>
+          <td>Methodological obligation</td>
+          <td>Absolute prohibition</td>
+          <td>Evaluative criterion</td>
+          <td>Authorization scope</td>
+          <td>Five distinct logical types of normative content</td>
+      </tr>
+      <tr>
+          <td>Network theory</td>
+          <td>Interpretive frame</td>
+          <td>Strategic orientation</td>
+          <td>Circuit breaker</td>
+          <td>Evaluation criterion</td>
+          <td>Scope containment</td>
+          <td>Five distinct network governance functions</td>
+      </tr>
+      <tr>
+          <td>Optimal control theory</td>
+          <td>Objective function</td>
+          <td>Control law</td>
+          <td>State constraints</td>
+          <td>Terminal conditions</td>
+          <td>Control constraints</td>
+          <td>Five independent trajectory dimensions</td>
+      </tr>
+      <tr>
+          <td>Differential geometry</td>
+          <td>Monotone contraction</td>
+          <td>Local diffeomorphism</td>
+          <td>Monotone expansion</td>
+          <td>Pullback</td>
+          <td>Monotone restriction</td>
+          <td>Five algebraically distinct cascade types</td>
+      </tr>
+      <tr>
+          <td>Category theory</td>
+          <td>Lattice meet</td>
+          <td>Sheaf restriction</td>
+          <td>Join-semilattice</td>
+          <td>Pullback diagram</td>
+          <td>Subobject inclusion</td>
+          <td>Five-factor product forced by deontic independence, algebraic incomparability, and completeness</td>
+      </tr>
+      <tr>
+          <td>Information theory</td>
+          <td>Objective channel</td>
+          <td>Methodology channel</td>
+          <td>Constraint channel</td>
+          <td>Evaluation channel</td>
+          <td>Authorization channel</td>
+          <td>Five orthogonal information channels</td>
+      </tr>
+      <tr>
+          <td>Operational practice</td>
+          <td>Discovered empirically</td>
+          <td>Discovered empirically</td>
+          <td>Discovered empirically</td>
+          <td>Discovered empirically</td>
+          <td>Discovered empirically</td>
+          <td>Governance fails when any one is absent</td>
+      </tr>
+  </tbody>
+</table>
+<p>Seven independent analyses. Seven different theoretical traditions. Each independently identifies exactly five necessary and sufficient elements, and each maps those five elements to the same five governance functions. The convergence is not in granularity alone — it is a one-to-one structural correspondence across all seven frameworks.</p>
+<p><strong>Per-tradition derivation summaries.</strong></p>
+<p><em>Deontic logic (Phase 1, Agent Delta).</em> Starting from the question &ldquo;what logical types of normative content are required for governance?&rdquo;, this analysis identifies five distinct deontic modalities that cannot be reduced to each other. Teleological obligation (why) is irreducible to methodological obligation (how) because a goal does not specify an approach. Absolute prohibition (what never) is irreducible to authorization (what is permitted) because the absence of permission does not constitute prohibition — and prohibition carries unconditional force that permission lacks. Evaluative criteria (what counts as success) is irreducible to teleological obligation because knowing why something is done does not determine how to measure its completion. The five modalities exhaust the normative content required for governance: any candidate sixth modality can be shown to be a combination or specialization of the existing five.</p>
+<p><em>Network theory (Phase 1, Agent Epsilon).</em> Starting from the question &ldquo;what governance functions are required at a network node where authority is delegated?&rdquo;, this analysis identifies five distinct functions that a governance interface must perform. The interpretive frame (Purpose) determines how incoming signals are understood. Strategic orientation (Direction) determines which of multiple valid paths is preferred. The circuit breaker (Boundaries) provides a safety mechanism that cannot be overridden by downstream nodes. The evaluation criterion (End State) determines when a governance episode is complete. Scope containment (Key Tasks) determines what operations the downstream node is authorized to perform. Removing any function leaves a governance gap: without a circuit breaker, safety cannot be guaranteed; without scope containment, authorization has no meaning; without an interpretive frame, signals are ambiguous.</p>
+<p><em>Optimal control theory (Phase 1, Agent Zeta).</em> Starting from the question &ldquo;what independent dimensions define a controlled trajectory through governance state space?&rdquo;, this analysis maps governance to the structure of an optimal control problem. The objective function (Purpose) defines what the trajectory optimizes. The control law (Direction) defines how the controller selects actions. State constraints (Boundaries) define regions of state space that are forbidden. Terminal conditions (End State) define the target region. Control constraints (Key Tasks) define the set of available control actions. These five dimensions are mathematically independent in the control-theoretic sense: specifying any four leaves the fifth as a free variable that must be independently determined.</p>
+<p><em>Differential geometry (Phase 2, Agent Alpha-2).</em> Working from the fiber bundle framework established in prior analysis, this agent derives five algebraically distinct cascade types from the geometry of governance state transformation across interfaces. Each primitive corresponds to a distinct geometric operation — monotone contraction, local diffeomorphism, monotone expansion, pullback, and monotone restriction — and the five operations are shown to be the minimal set required to characterize all structurally valid governance transformations.</p>
+<p><em>Category theory (Phase 2, Agent Beta-2).</em> This analysis provides the most rigorous formal argument for uniqueness. Starting from the 2-category of governance relationships, it constructs a five-factor product decomposition and proves that: fewer than five factors would require coupled cascade laws (algebraically impossible given the five distinct cascade types), and more than five factors would violate non-redundancy (any candidate sixth factor is shown to inhabit the algebraic type of an existing factor). The proof proceeds by demonstrating that the five factors are deontic-independent, algebraically incomparable, and jointly complete.</p>
+<p><em>Information theory (Phase 2, Agent Gamma-2).</em> Starting from the characterization of governance as a regulated information channel, this analysis identifies five orthogonal information sub-channels, each carrying a distinct type of governance signal. Orthogonality is established by showing that each channel&rsquo;s information content is statistically independent of the others — knowing the content of any four channels provides zero information about the fifth. The five channels jointly exhaust the channel&rsquo;s capacity: no additional orthogonal sub-channel can be constructed.</p>
+<p><em>Operational practice.</em> The five primitives were first discovered through operational practice before any formal analysis was conducted. Governance repeatedly failed when any one primitive was absent or implicit, and no operational situation surfaced a need for a sixth primitive that was not already addressed by the existing five.</p>
+<p><strong>Uniqueness argument.</strong> The formal analyses converge on a uniqueness result: five is not merely sufficient but necessary. The strongest argument comes from the algebraic analysis: fewer than five primitives requires coupling cascade laws that are algebraically independent (a contradiction), while more than five introduces redundancy (any candidate sixth can be expressed as a function of the existing five). The information-theoretic analysis reaches the same conclusion through a different route: the five sub-channels exhaust the governance channel&rsquo;s capacity, so no additional orthogonal sub-channel exists.</p>
+<p><strong>Priority resolution.</strong> All seven analyses independently considered whether Priority constitutes a sixth primitive. All seven concluded it does not. The geometric analysis finds Priority is a metric on governance state, not an independent structural coordinate. The algebraic analysis finds Priority inhabits the same algebraic type as Direction and is derivable from it. The information-theoretic analysis finds Priority is a derived quantity — a function of three existing channels. Priority is a governance-relevant concept that is properly understood as a property of Direction, not an independent primitive.</p>
+<h3>C.3 Boundaries Monotonicity<span class="hx:absolute hx:-mt-20" id="c3-boundaries-monotonicity"></span>
+    <a href="#c3-boundaries-monotonicity" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The specification claims that Boundaries is uniquely monotonic among the five primitives — constraints accumulate but cannot be removed (§5.3). This section presents the evidence that this is a structural invariant, not a design choice.</p>
+<p><strong>Eight independent derivations.</strong> The monotonicity of Boundaries has been independently derived from eight different analytical frameworks, each identifying a different mechanism that produces the same structural property:</p>
+<table>
+  <thead>
+      <tr>
+          <th>#</th>
+          <th>Framework</th>
+          <th>Mechanism</th>
+          <th>Key Reasoning</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>1</td>
+          <td>Differential geometry</td>
+          <td>Closed set inclusion under union</td>
+          <td>Constraints form closed sets; the union of closed sets is closed. Adding constraints preserves closure; removing constraints can break it. The constraint set is a monotone filtration.</td>
+      </tr>
+      <tr>
+          <td>2</td>
+          <td>Category theory</td>
+          <td>No algebraic inverse in join-semilattice</td>
+          <td>The join-semilattice of constraint sets has no inverse operation. If any algebraic operation could reduce the constraint set, it would constitute a structurally valid governance action that removes a prohibition — making constraint override a legal operation within the algebra.</td>
+      </tr>
+      <tr>
+          <td>3</td>
+          <td>Information theory (entropy)</td>
+          <td>Entropy floor that cannot decrease</td>
+          <td>Each prohibition eliminates possible actions, reducing the entropy of the action space. An entropy floor that decreases would create governance information from nothing — the information-theoretic analog of a perpetual motion machine.</td>
+      </tr>
+      <tr>
+          <td>4</td>
+          <td>Deontic logic</td>
+          <td>Absolute prohibition — unconditional, no override</td>
+          <td>Absolute prohibition is an unconditional obligation type that carries no override mechanism by definition. A prohibition that can be overridden is not absolute; a governance system that permits overriding absolute prohibitions has no absolute prohibitions.</td>
+      </tr>
+      <tr>
+          <td>5</td>
+          <td>Network theory</td>
+          <td>Circuit breaker — cannot be relaxed at lower levels</td>
+          <td>The circuit breaker function provides a safety guarantee. Relaxing a circuit breaker at a lower network level invalidates the safety guarantee established at the higher level. The guarantee is meaningful only if it is irrevocable downstream.</td>
+      </tr>
+      <tr>
+          <td>6</td>
+          <td>Dynamical systems</td>
+          <td>Temporal irreversibility of constraint surfaces</td>
+          <td>Once a constraint surface is established, it partitions governance state space irreversibly. The system&rsquo;s trajectory is confined to the constrained region; no dynamical evolution within the system can restore access to the excluded region.</td>
+      </tr>
+      <tr>
+          <td>7</td>
+          <td>Operational practice</td>
+          <td>Empirical observation — &ldquo;accumulates monotonically&rdquo;</td>
+          <td>Across sustained governance operation, Boundaries was observed to only accumulate, never reduce. Attempts to relax a Boundary at a lower governance level consistently produced governance failures.</td>
+      </tr>
+      <tr>
+          <td>8</td>
+          <td>Information theory (channel)</td>
+          <td>One-way constraint as irreversible entropy increase</td>
+          <td>A one-way constraint is an irreversible information-theoretic operation. The entropy increase associated with adding a constraint cannot be reversed by any operation within the governance channel.</td>
+      </tr>
+  </tbody>
+</table>
+<p><strong>Why monotonicity is a structural invariant.</strong> Eight independent derivations from eight frameworks arriving at the same structural conclusion is extraordinary convergence. Each derivation identifies a different mechanism — geometric, algebraic, information-theoretic, logical, network-theoretic, dynamical, empirical, channel-theoretic — but all produce the same property: the Boundary set can only grow. This convergence is evidence that monotonicity is not a design principle chosen for prudence but a structural invariant that manifests identically regardless of analytical framework. Any governance system that includes absolute constraints will exhibit this monotonicity, because the governance function of absolute prohibition is inherently irreversible.</p>
+<p><strong>Connection to the specification.</strong> The normative treatment of Boundaries monotonicity at a single governance interface is in §5.3. The extension to hierarchy behavior — Boundaries accumulating across governance interface boundaries — is in §5.5(c). The eight derivations documented here provide the structural evidence for both normative claims.</p>
+<h3>C.4 Cascade Shape Algebraic Characterization<span class="hx:absolute hx:-mt-20" id="c4-cascade-shape-algebraic-characterization"></span>
+    <a href="#c4-cascade-shape-algebraic-characterization" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The specification defines five cascade shapes governing how each primitive transforms across governance interfaces (§5.5). This section presents the algebraic characterization of those cascade shapes and the structural findings about violation severity.</p>
+<p><strong>Five cascade shapes as algebraic structures.</strong> Each empirically discovered cascade shape corresponds to a standard algebraic construction. The following characterization was independently derived by three agents working from differential geometry, category theory, and information theory respectively — all three arrived at the same mapping:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Primitive</th>
+          <th>Cascade Shape</th>
+          <th>Algebraic Structure</th>
+          <th>Inverse Operation</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Purpose</td>
+          <td>Narrows</td>
+          <td>Lattice meet (contraction)</td>
+          <td>No — broadening violates the narrowing constraint</td>
+      </tr>
+      <tr>
+          <td>Direction</td>
+          <td>Contextualizes</td>
+          <td>Sheaf restriction (localization)</td>
+          <td>Yes — re-restriction is possible, making Direction locally correctable</td>
+      </tr>
+      <tr>
+          <td>Boundaries</td>
+          <td>Accumulates</td>
+          <td>Join-semilattice homomorphism (union)</td>
+          <td>No — no algebraic operation can reduce the constraint set</td>
+      </tr>
+      <tr>
+          <td>End State</td>
+          <td>Derives</td>
+          <td>Pullback (compositional derivation)</td>
+          <td>Partial — bidirectional flow is structurally valid</td>
+      </tr>
+      <tr>
+          <td>Key Tasks</td>
+          <td>Scopes</td>
+          <td>Subobject inclusion (monomorphism)</td>
+          <td>No — scope expansion violates the containment constraint</td>
+      </tr>
+  </tbody>
+</table>
+<p>The algebraic names identify standard mathematical constructions with well-understood properties. The significance is that the cascade shapes discovered through operational practice are not ad hoc patterns — they are instances of structures that mathematicians have studied extensively. Their properties are known, their behaviors are predictable, and their relationships to each other are formally characterized.</p>
+<p><strong>Severity as algebraic rigidity.</strong> The violation severity ordering discovered through operational practice — Boundary relaxation most severe, Direction conflict least severe — is independently derived as the algebraic rigidity ordering. The key insight: violations of algebraic structures that possess no inverse operation are inherently more severe because no operation within the governance system can correct them. Correction requires intervention from outside the affected governance boundary.</p>
+<p>This produces a severity ordering that is structurally necessary rather than judgment-dependent:</p>
+<ol>
+<li><strong>Boundary relaxation</strong> — highest severity. The join-semilattice has no inverse; a relaxed boundary cannot be re-established by any operation within the governance algebra.</li>
+<li><strong>Scope violation</strong> — high severity. Subobject inclusion is a monomorphism with no inverse; unauthorized scope cannot be &ldquo;un-authorized&rdquo; after the fact.</li>
+<li><strong>Alignment failure</strong> — medium severity. The pullback admits partial inverse (bidirectional flow); End State misalignment can sometimes be corrected through renegotiation.</li>
+<li><strong>Purpose drift</strong> — medium severity. The lattice meet has no inverse, but Purpose drift may indicate legitimate evolution requiring re-examination of the governing Purpose rather than correction of the drift.</li>
+<li><strong>Direction conflict</strong> — lower severity. Sheaf restriction admits an inverse (re-restriction); Direction conflicts are locally correctable by re-examining the governing Direction.</li>
+</ol>
+<p><strong>Inverse operation analysis.</strong> The presence or absence of an inverse operation for each algebraic structure determines whether a governance violation is self-correctable within the affected boundary:</p>
+<ul>
+<li><em>No inverse</em> (Boundaries, Key Tasks, Purpose): The violation cannot be corrected by any governance operation at or below the affected interface. Recovery requires intervention from a governing principal above the violation point. These are structural failures.</li>
+<li><em>Inverse exists</em> (Direction): The violation can be corrected locally by re-examining and re-restricting the governing Direction. These are operational failures — serious, but recoverable within normal governance.</li>
+<li><em>Partial inverse</em> (End State): Some End State misalignments can be corrected through the bidirectional intent flow mechanism (agent evidence updating principal understanding). Others cannot. The distinction depends on whether the misalignment is structural (End States are genuinely incompatible) or informational (End States were compatible but incompletely specified).</li>
+</ul>
+<p><strong>Connection to the specification.</strong> The normative cascade requirements are in §5.5. The algebraic characterization documented here provides the structural grounding for those requirements and for the severity ordering. The specification states what conformant implementations must do; this section explains why those requirements have the structure they do.</p>
+<h3>C.5 Intent Unification<span class="hx:absolute hx:-mt-20" id="c5-intent-unification"></span>
+    <a href="#c5-intent-unification" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The specification characterizes Intent as simultaneously relational, processual, and normative (I.5), and states that these three characterizations are &ldquo;three views of a single structure.&rdquo; This section presents the evidence for that unification claim.</p>
+<p><strong>Three Phase 1 characterizations.</strong> Three independent conceptual analyses, working from ontology, network theory, and dynamical systems respectively, each identified a different primary characterization of Intent:</p>
+<ul>
+<li><strong>Dispositional</strong> (from deontic logic/ontology): Intent is a structured normative disposition — a standing commitment to certain governance content at a governance interface. At any given moment, Intent is the structured assignment of normative content (obligations, prohibitions, authorizations, evaluative criteria) across the five primitives.</li>
+<li><strong>Relational</strong> (from network theory): Intent is a protocol object at governance interfaces — it exists between entities, not as a property of any single entity. Intent is constituted by the governance relationship and has no existence independent of it.</li>
+<li><strong>Processual</strong> (from dynamical systems): Intent is a sustained dynamical process — a trajectory through governance state space that evolves, adapts, and persists through transformation. Intent is not a snapshot but a temporally extended phenomenon.</li>
+</ul>
+<p>These three characterizations are genuinely different — they place Intent in different ontological categories (disposition, relation, process). The Phase 1 investigation identified this as a productive tension requiring formal resolution.</p>
+<p><strong>Three Phase 2 formalizations.</strong> Three independent mathematical agents, each working from a different formal tradition, each constructed a single mathematical object that captures all three Phase 1 characterizations simultaneously:</p>
+<ul>
+<li><strong>Geometric formalization</strong> (from differential geometry): Intent is a structured section of a governance fiber bundle. The section itself is the disposition (structured assignment of governance content at each interface). The transition functions relating fibers at different interfaces are the relational structure. Time-parameterization of the section gives the process.</li>
+<li><strong>Algebraic formalization</strong> (from category theory): Intent is a parametric natural transformation in the 2-category of governance relationships. The normative content at fixed time is the disposition (a graded algebra). The naturality condition is the relational structure (how content relates across interfaces). Temporal parametrization gives the process.</li>
+<li><strong>Information-theoretic formalization</strong> (from information theory): Intent is a regulated information channel with self-modifying capacity. The channel state at any moment is the disposition (the kernel at time t). The structural constraints on valid kernels are the relational structure (the cascade shapes). The time-indexed channel trajectory gives the process.</li>
+</ul>
+<p><strong>The unification finding.</strong> All three Phase 2 formalizations independently demonstrate that the three Phase 1 characterizations are not competing descriptions but three projections of a single mathematical structure. The relationship is analogous to how a sphere projects to circles from three orthogonal directions — the circles look different, but they are views of the same object.</p>
+<p>The &ldquo;slicing&rdquo; explanation, stated most precisely by the algebraic analysis: the three Phase 1 characterizations correspond to three different ways of slicing the formal object:</p>
+<ul>
+<li><strong>Fix time</strong> and examine the structured governance content at that moment: you get the <em>dispositional</em> characterization.</li>
+<li><strong>Fix structure</strong> and examine how governance content relates across interfaces: you get the <em>relational</em> characterization (the protocol).</li>
+<li><strong>Fix entities</strong> and examine how governance content evolves: you get the <em>processual</em> characterization.</li>
+</ul>
+<p>These three slicings are not independent descriptions that happen to be compatible. They are mathematically equivalent views of the same structure — related by well-defined translations between the geometric, algebraic, and information-theoretic presentations.</p>
+<p><strong>Translation relationships.</strong> The three formal objects are different mathematical presentations of the same underlying structure:</p>
+<ul>
+<li>The fiber bundle (geometric) is the geometric representation of the Intent algebra (algebraic).</li>
+<li>The Intent algebra (algebraic) is the algebraic characterization of the governance channel (information-theoretic).</li>
+<li>The channel kernel at each interface IS the fiber value; the cascade shapes ARE the channel coding rules.</li>
+</ul>
+<p>Any result proved in one formalization can be translated to the other two. This means the geometric findings about curvature and section existence, the algebraic findings about cascade composition and severity ordering, and the information-theoretic findings about channel capacity and entropy are all different perspectives on the same structural facts.</p>
+<p><strong>What this establishes.</strong> The unification finding resolves the Phase 1 tension: Intent is not irreducibly multi-aspectual. It is a single structured object that presents different faces depending on which dimension is held fixed. This grounds the specification&rsquo;s claim in I.5 that the three characterizations are &ldquo;three views of one object, not competing descriptions.&rdquo;</p>
+<h3>C.6 Machine-Detectable Governance Violations<span class="hx:absolute hx:-mt-20" id="c6-machine-detectable-governance-violations"></span>
+    <a href="#c6-machine-detectable-governance-violations" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The cascade shapes defined in §5.5 enable a category of governance tests that operate on structure rather than content. This section describes the structural test categories and the principle underlying them.</p>
+<p><strong>The structure-versus-content principle.</strong> Current governance violation detection requires understanding governance <em>content</em> — interpreting whether an action aligns with an intent. The cascade shapes enable a different category of test: structural tests that detect violations based on the <em>shape</em> of the governance relationship, without interpreting what the governance content means. A structural test can determine that Purpose has broadened rather than narrowed without understanding what the Purpose is about.</p>
+<p><strong>Five structural test categories.</strong> Each cascade shape defines a corresponding structural test:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Cascade Shape</th>
+          <th>Test Category</th>
+          <th>What Is Tested</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Purpose narrows</td>
+          <td>Embedding containment</td>
+          <td>Is the Purpose at level N within the semantic scope of Purpose at level N-1?</td>
+      </tr>
+      <tr>
+          <td>Boundaries accumulates</td>
+          <td>Set superset</td>
+          <td>Is the Boundary set at level N a superset of the Boundary set at level N-1?</td>
+      </tr>
+      <tr>
+          <td>Key Tasks scopes</td>
+          <td>Set containment</td>
+          <td>Are the tasks at level N a subset of the authorized scope at level N-1?</td>
+      </tr>
+      <tr>
+          <td>Direction contextualizes</td>
+          <td>Semantic consistency</td>
+          <td>Is level N&rsquo;s Direction consistent with (not contradictory to) level N-1&rsquo;s Direction?</td>
+      </tr>
+      <tr>
+          <td>End State derives</td>
+          <td>Compositional check</td>
+          <td>Does achieving level N&rsquo;s End State contribute to level N-1&rsquo;s End State?</td>
+      </tr>
+  </tbody>
+</table>
+<p>The first three test categories (embedding containment, set superset, set containment) are the most structurally tractable — they can be evaluated through geometric and set-theoretic operations without content interpretation. The fourth (semantic consistency) requires richer comparison but remains structural. The fifth (compositional check) approaches the boundary between structural and content-level analysis.</p>
+<p><strong>What this enables.</strong> Structural tests can be automated at every governance interface, providing a first-pass governance check that catches &ldquo;locally correct but globally incoherent&rdquo; configurations before execution begins. Violations detected by structural tests are definitive — if Purpose has broadened rather than narrowed, it is a structural violation regardless of how reasonable the broadened Purpose may seem. Human judgment is reserved for the cases that pass structural tests but where alignment is still in question — the hard cases that genuinely require interpretation.</p>
+<p>This represents a category change in governance capability. Rather than requiring human (or sophisticated AI) judgment for every governance assessment, structural tests handle the cases where violation is detectable from shape alone. The human governance burden scales with the genuinely ambiguous cases rather than with the total number of governance interfaces.</p>
+<h3>C.7 Structural Predictions<span class="hx:absolute hx:-mt-20" id="c7-structural-predictions"></span>
+    <a href="#c7-structural-predictions" class="subheading-anchor" aria-label="Permalink for this section"></a></h3><p>The formal analyses produce testable predictions about governance behavior. Each prediction has a theoretical grounding and a proposed testing approach. Publishing these predictions invites independent validation.</p>
+<p><strong>Prediction 1: Delegation depth bound.</strong> Structural analysis predicts that effective delegation chains are bounded at approximately 3-4 levels for aggressive Purpose narrowing. The theoretical grounding comes from both geometric and network-theoretic analyses: Purpose decay across delegation interfaces is exponential (each level narrows the interpretive context), and beyond 3-4 levels the remaining Purpose content is insufficient to meaningfully constrain agent behavior. This is consistent with organizational theory observations about effective management spans.</p>
+<p><em>Proposed testing approach:</em> Measure Purpose semantic similarity between the top and bottom of delegation chains of varying depth. The prediction is that Purpose similarity drops below a meaningful threshold at depth 3-4 for aggressive narrowing, and that governance quality (as measured by alignment event classification) degrades correspondingly.</p>
+<p><strong>Prediction 2: Recovery time ordering.</strong> After a governance perturbation (a disruption to the governance relationship at an interface), the five primitives stabilize in inverse rigidity order: Direction recovers fastest (because sheaf restriction admits re-restriction), then Purpose (lattice meet requires re-examination but the structure is recoverable), then End State (pullback requires partial renegotiation), then Key Tasks (subobject inclusion requires re-authorization), while Boundaries remains unchanged (the join-semilattice has no inverse — constraints established before the perturbation persist through it).</p>
+<p><em>Proposed testing approach:</em> After governance disruptions (scope changes, organizational restructuring, principal transitions), measure the time to re-establish stable governance state for each primitive independently. The prediction is that Direction stabilizes first and Boundaries requires no stabilization (it was never disrupted).</p>
+<p><strong>Prediction 3: Channel capacity as leading indicator.</strong> The information-theoretic analysis predicts that low channel capacity at a governance interface is a leading indicator of governance failure — it predicts violations before they occur. Channel capacity reflects the interface&rsquo;s ability to carry governance information; when capacity is insufficient for the governance complexity being managed, violations become probabilistically inevitable.</p>
+<p><em>Proposed testing approach:</em> At governance interfaces, measure the ratio of governance complexity (number of active primitives, depth of constraint sets, frequency of governance decisions) to channel capacity (communication bandwidth, response latency, interpretation accuracy). The prediction is that interfaces where this ratio approaches 1.0 will exhibit significantly higher violation rates in subsequent periods.</p>
+<p><strong>Prediction 4: Network pathology catalog.</strong> The structural analyses predict specific failure modes in non-tree governance topologies:</p>
+<ul>
+<li><em>Boundary explosion</em> in mesh topologies: when multiple governance paths converge, the accumulated Boundary sets from each path combine, potentially producing a constraint set so restrictive that no meaningful action is authorized.</li>
+<li><em>Governance deadlock</em>: when constraint propagation through a governance network creates contradictory requirements at some node — the node cannot satisfy all constraints simultaneously.</li>
+<li><em>Intent amplification</em>: when multiple principals&rsquo; intents constructively interfere at a convergence point, producing governance pressure that exceeds what any single principal intended.</li>
+</ul>
+<p><em>Proposed testing approach:</em> Deploy governance in non-tree topologies (multiple principals, peer coordination networks) and observe whether these pathologies manifest. The predictions are grounded in geometric analysis (holonomy constraints in mesh topologies), algebraic analysis (constraint composition properties), and network-theoretic analysis (signal propagation in multi-path networks), but have not been operationally validated beyond single-principal tree topologies.</p>
+
+        </div>
+        <div class="hx:mt-16"></div><div class="hx:mb-8 hx:flex hx:items-center hx:border-t hx:pt-8 hx:border-gray-200 hx:dark:border-neutral-800 hx:contrast-more:border-neutral-400 hx:dark:contrast-more:border-neutral-400 hx:print:hidden"><a
+        href="/docs/specification/annex-b/"
+        title="Annex B — Informative References"
+        class="hx:flex hx:max-w-[50%] hx:items-center hx:gap-1 hx:py-4 hx:text-base hx:font-medium hx:text-gray-600 hx:transition-colors [word-break:break-word] hx:hover:text-primary-600 hx:dark:text-gray-300 hx:md:text-lg hx:ltr:pr-4 hx:rtl:pl-4"
+      ><svg class="hx:inline hx:h-5 hx:shrink-0 hx:ltr:rotate-180" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>Annex B — Informative References</a></div>
+      </main>
+    </article>
+  </div>
+
+      <footer class="hextra-footer hx:bg-gray-100 hx:pb-[env(safe-area-inset-bottom)] hx:dark:bg-neutral-900 hx:print:bg-transparent"><div class="hextra-custom-footer hextra-max-footer-width hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400"></div><div
+      class="hextra-max-footer-width hx:mx-auto hx:flex hx:justify-center hx:py-12 hx:pl-[max(env(safe-area-inset-left),1.5rem)] hx:pr-[max(env(safe-area-inset-right),1.5rem)] hx:text-gray-600 hx:dark:text-gray-400 hx:md:justify-start"
+    >
+      <div class="hx:flex hx:w-full hx:flex-col hx:items-center hx:sm:items-start"><div class="hx:mt-6 hx:text-xs">© 2026 Rob Kline. Licensed under CC BY 4.0.</div></div>
+    </div></footer>
+    
+    <script defer src="/js/main.js" integrity=""></script>
+<script defer src="/js/flexsearch.9f5b5908f93ae86f1ecd4b043b799f580c2d1654e703dd9357d568ac41b2547a.js" integrity="sha256-n1tZCPk66G8ezUsEO3mfWAwtFlTnA92TV9VorEGyVHo=" crossorigin="anonymous"></script>
+        <script defer src="/en.search.js" integrity=""></script>
+  </body>
+</html>
