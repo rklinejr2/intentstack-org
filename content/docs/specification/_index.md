@@ -1,6 +1,7 @@
 ---
 title: "Intent Stack Governance Architecture Specification"
 weight: 1
+aliases: ["/spec/2026-06-16/"]
 ---
 
 **A Reference Model for Governing AI Agent Behavior within Organizations**
