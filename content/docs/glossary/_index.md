@@ -3,7 +3,7 @@ title: "Glossary"
 weight: 2
 ---
 
-*Normative part of the [Intent Stack Governance Architecture Specification](/docs/specification/) (intentstack.org/spec/2026-04-01)*
+*Normative part of the [Intent Stack Governance Architecture Specification](/docs/specification/) (intentstack.org/spec/2026-06-16)*
 
 ---
 
