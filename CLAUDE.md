@@ -44,3 +44,89 @@ rather than hedging. A gap is better than a wrong fact.
 propose an alternative, and then respect the decision. Do not suppress a real concern to be
 agreeable, and do not re-raise one the Principal has already addressed.
 <!-- INTENT-OS-PORTABLE-CORE:END -->
+
+<!-- INTENT-OS-PROSE-STANDARD:BEGIN -->
+## Prose standard (universal)
+
+This is the writing standard for every working surface the Principal (Rob Kline) operates. Its home is `C:\dev\intent-os\docs\governance\prose-standard.md`; amendments happen there and flow outward — do not hand-edit this copy. "Register" here means the style and vocabulary level at which a piece of writing addresses its reader — the difference between prose written for a person and prose written for a specialist log. The standard exists because the same two writing defects drew recorded Principal corrections at least twelve times in the Intent OS record, between Sessions 0282 and 0337. The design premise is taken from Wikipedia's editorial mechanisms: an author cannot reliably see its own register at the moment of writing. The standard is therefore enforced by a reader who did not write the draft, at a named step, rather than by the author's intentions.
+
+### 1. The two defects
+
+**Glibness.** Prose that sounds fluent and means little: evaluative words with no fact behind them, compression that performs insight instead of stating a claim, vocabulary borrowed from marketing. The Principal's phrase, from the Session 0338 directive that commissioned this standard: "glib, silicon-valley-esque imprecision which sounds linguistically plausible but isn't the heart of the matter."
+
+**Audience loss.** Prose written in the register the author was generating from — internal codes, governance vocabulary, unspelled acronyms — rather than the register the reader reads in. The reader is left to parse instead of read. The Session 0337 instance: "what you've generated thus far is not useful at all for this audience."
+
+Both defects share one property that makes them durable: neither has a symptom visible to the author. The drifted text reads fine to the person who wrote it. The review gate in §8 follows from that fact.
+
+### 2. Artifact classes and their registers
+
+Every artifact declares its class in one line at the top, the way this document does. The class fixes the register.
+
+| Class | Reader | Register | Review gate (§8) |
+|---|---|---|---|
+| **Principal-facing** | Rob Kline (the Principal), reading as a person, not as a governance operator | General-reader register, defined in §3–§7. Write one level down: assume an intelligent reader who does not hold the project's internal vocabulary in working memory, even when the actual reader does. | Required before delivery |
+| **Client-facing** | A client, or the public (includes published specs and site copy) | The Principal's own register, modeled on his sent writing: complete conversational sentences, concrete nouns, first-person modest offers. Do not write in the cadence of a conference keynote. All §3–§7 rules apply. | Required before delivery |
+| **Session-internal** | The working session, the agents it dispatches, and future sessions | Technical register permitted; project vocabulary and codes may be used per §7. Self-containment rules still bind: define at first use, re-attach the definition when a term recurs far from it, no casual coinages. | Not required — the gate's dispatch cost is not spent on artifacts the Principal will not read. §3–§7 remain the standard the writing aims at. |
+
+When the class is unclear, the artifact is Principal-facing. A document that serves both — an analysis the Principal will read that future sessions will also consume — is Principal-facing. Put the machinery in an appendix labeled technical whenever a future session would otherwise have to reconstruct it.
+
+### 3. The lead rule
+
+After the title and the class-declaration line required by §2, the first paragraph states what the document is and what happened, in complete sentences, before any further structure appears — before headings, tables, bullet lists, or a terminology section. Defining the document's central term in a sentence is part of the lead, not an exception to it. A reader who stops after the first paragraph should hold the correct summary. Technical detail comes later, ordered so that readers who continue get progressively more depth. (This is Wikipedia's lead-section rule applied to documents.)
+
+The same rule applies at response scale: an answer to the Principal leads with the answer.
+
+### 4. Words to watch
+
+Wikipedia does not tell editors to "write clearly." It names the failure vocabulary by category and prescribes one remedy for all of it: **replace evaluation with fact plus attribution.** In this practice the attribution is provenance — a file path, a test run, a measurement, a disposition, a source. If a sentence loses its force when you ask for its provenance, the sentence was evaluation. It either gets a fact attached to it, or it comes out.
+
+The categories, with the vocabulary observed in the Principal's recorded corrections:
+
+| Category | Observed examples | Remedy |
+|---|---|---|
+| **Puffery** | leverage, seamless, robust, powerful, unlock, streamline, deep dive, game-changing, "the heart of" | State what the thing does, with provenance. If nothing concrete can be said, say nothing. |
+| **Compression theater** | TL;DR, epigram headings, punch-fragments, arrow chains (A → B → fails), metaphor standing in for analysis ("the session's spine"), balanced aphorisms closing a paragraph that already made its point | Complete declarative sentences stating claim and grounds. Headings describe content; they do not perform it. |
+| **Weasel attribution** | "it is believed," "many would argue," "research shows" without a citation | Name the source or drop the claim. |
+| **Editorializing** | notably, clearly, importantly, "it should be noted," of course | Delete the marker. If the point matters, the sentence's content shows it. |
+| **Vague time and quantity** | recently, currently, several, "a number of," "almost everything" | Dates, session numbers, counts. This practice logs its sessions, commits, and dispositions; use the log. |
+| **Banned or confused terms** | "push back" / "pushback" (use a plain alternative: disagree, resist, object); "priority" where "stack rank" is meant (a stack rank is a forced ordering, a priority is an importance tier — not synonyms); "engine" for what is a platform | Use the correct term. |
+
+Quoted material is exempt: the lint applies to the author's own voice, not to what the Principal or a source said. (§1's quoted "heart of the matter" is the Principal's own phrase and passes; an author writing "the heart of" unquoted does not.)
+
+This table names example vocabulary, not the categories' full extent. An artifact can avoid every listed word and still be glib. Passing a mechanical scan of this list is necessary, not sufficient — the reviewer in §8 judges against the categories, not only the word list.
+
+### 5. The no-advocacy rule
+
+No artifact asserts its own significance, or the significance of the work it reports. Wikipedia's neutral-point-of-view policy prohibits editorial voice, and its articles carry no bylines, so an editor gains nothing by making a topic sound important. In this practice, glibness appears when a document is implicitly selling the work back to the Principal — summaries that perform accomplishment, analyses that inflate their findings.
+
+The rule: significance claims cite a disposition, a measurement, or a Principal statement, or they are not made. "This session completed X" is a report. "This session was a breakthrough" is advocacy unless the Principal said so, in which case it is a quotation.
+
+This rule is distinct from §4's remedy and gets its own reviewer lens, because advocacy fails at the level of a document's stance rather than its vocabulary — a document can pass every word test and still be structured as a pitch.
+
+### 6. Verifiability
+
+Every factual claim in a Principal-facing or client-facing artifact is traceable to something a reader could check: a file, a commit, a test run, a captured disposition, a published source. Claims that cannot be tied to provenance are marked as working hypotheses or removed. This is Wikipedia's verifiability policy transposed: a claim that cannot name its source does not belong in the artifact. Check the record before asserting anything about the record.
+
+### 7. Vocabulary: exact terms inward, translated terms outward
+
+Two disciplines, one per direction:
+
+- **Internal precision.** In session-internal artifacts, project terms are used as the surface's glossary or controlled vocabulary defines them, where one exists, and new terms of art enter that reference when coined rather than accumulating as casual usage. An undefined term handed to an agent gets a plausible invented meaning, not a flag — the motivating incident is in the Intent OS annex of the home file named above.
+- **Outward translation.** In Principal-facing and client-facing artifacts, project terms are translated: spelled out and defined at first use, or replaced with common-language equivalents where precision survives the substitution. The plain statement comes first; the internal pointer follows in parentheses — "the close-completeness check (`scripts/close-gate.js`)", not the bare script name.
+
+### 8. The review gate
+
+This section is the standard's enforcement mechanism. Register rules without an enforcement step decay into corrections — the record behind that claim is in the Intent OS annex of the home file named above.
+
+**Process, for every Principal-facing and client-facing artifact:**
+
+1. **Draft.** The author writes with this standard in context, class declared at the top.
+2. **Fresh-context review.** A reviewer agent that did not write the draft reads it against this standard and returns findings. The session dispatches the reviewer; it does not review its own drafts. The reviewer receives the artifact, this standard, and the declared class. For Principal-facing artifacts the review includes a cold-read lens ("mark every sentence you must re-read") and the no-advocacy lens (§5).
+3. **Integrate.** The author applies the findings.
+4. **Re-lint.** Integration is new first-draft prose, so the integrated text gets one final pass — the reviewer re-checks it, or a mechanical words-to-watch scan runs — before delivery.
+5. **Log.** One line per artifact records that the gate ran and what class of findings it caught. Each surface names its own log locus; Intent OS's is named in its annex. The accumulated log is the empirical record of whether the gate earns its cost.
+
+The gate can return a failing verdict, and a failing verdict blocks delivery until fixed. Running the gate does not by itself count as passing it. Delivering a Principal-facing or client-facing artifact without the gate is a deviation, and the session records it as a one-line friction note in its governance record (in Intent OS, a HARNESS-FRICTION capture).
+
+**Status.** Standing, per Principal disposition (Session 0338, wired Session 0339). The disposition rests on two results: the Session 0338 thirteen-article blind test, in which the fresh-reader arm returned findings on every draft it reviewed and caught all three factual errors, each invisible to its author; and this standard's own drafting, which failed its own rules twice under review before passing. The blind test's artifacts are named in the Intent OS annex of the home file.
+<!-- INTENT-OS-PROSE-STANDARD:END -->
