@@ -62,11 +62,13 @@ Both defects share one property that makes them durable: neither has a symptom v
 
 Every artifact declares its class in one line at the top, the way this document does. The class fixes the register.
 
-| Class | Reader | Register | Review gate (§8) |
-|---|---|---|---|
-| **Principal-facing** | Rob Kline (the Principal), reading as a person, not as a governance operator | General-reader register, defined in §3–§7. Write one level down: assume an intelligent reader who does not hold the project's internal vocabulary in working memory, even when the actual reader does. | Required before delivery |
-| **Client-facing** | A client, or the public (includes published specs and site copy) | The Principal's own register, modeled on his sent writing: complete conversational sentences, concrete nouns, first-person modest offers. Do not write in the cadence of a conference keynote. All §3–§7 rules apply. | Required before delivery |
-| **Session-internal** | The working session, the agents it dispatches, and future sessions | Technical register permitted; project vocabulary and codes may be used per §7. Self-containment rules still bind: define at first use, re-attach the definition when a term recurs far from it, no casual coinages. | Not required — the gate's dispatch cost is not spent on artifacts the Principal will not read. §3–§7 remain the standard the writing aims at. |
+**The class sets the register. It does not decide whether the review gate runs** — §8 decides that, on consequence rather than audience.
+
+| Class | Reader | Register |
+|---|---|---|
+| **Principal-facing** | Rob Kline (the Principal), reading as a person, not as a governance operator | General-reader register, defined in §3–§7. Write one level down: assume an intelligent reader who does not hold the project's internal vocabulary in working memory, even when the actual reader does. |
+| **Client-facing** | A client, or the public (includes published specs and site copy) | The Principal's own register, modeled on his sent writing: complete conversational sentences, concrete nouns, first-person modest offers. Do not write in the cadence of a conference keynote. All §3–§7 rules apply. |
+| **Session-internal** | The working session, the agents it dispatches, and future sessions | Technical register permitted; project vocabulary and codes may be used per §7. Self-containment rules still bind: define at first use, re-attach the definition when a term recurs far from it, no casual coinages. |
 
 When the class is unclear, the artifact is Principal-facing. A document that serves both — an analysis the Principal will read that future sessions will also consume — is Principal-facing. Put the machinery in an appendix labeled technical whenever a future session would otherwise have to reconstruct it.
 
@@ -118,15 +120,27 @@ Two disciplines, one per direction:
 
 This section is the standard's enforcement mechanism. Register rules without an enforcement step decay into corrections — the record behind that claim is in the Intent OS annex of the home file named above.
 
-**Process, for every Principal-facing and client-facing artifact:**
+**When the gate runs: on consequence, not audience.** Run it on any artifact meeting one of three tests.
+
+1. **It leaves the session.** Anything delivered to the Principal, a client, or the public.
+2. **It is load-bearing — scaffolding, or a building block.** Other work will rest on it: a specification, an analysis that feeds a decision, a record others will cite, a document that authorizes or scopes work, a map or framing that later work is built against. If someone will act on it without re-deriving it, it is load-bearing.
+3. **It was cognitively intensive to produce.** The hard part was deciding what to say — sustained judgment, content selection under uncertainty, or reasoning that could have gone another way. Difficulty of production predicts invisible defects, because a mind that spent its effort on the reasoning has none left over to see the reasoning's gaps.
+
+**It does not run on genuinely ephemeral prose:** status notes, routine bookkeeping, short confirmations, mechanical logs, anything nothing else depends on.
+
+*This trigger replaced an audience-based one at Session 0339, on Principal correction and on this project's own evidence. The earlier rule exempted every session-internal artifact on the reasoning that the dispatch cost should not be spent on documents the Principal would not read. The Session 0336 and 0337 pipeline exercises then found the analytical defects concentrated in exactly those documents — a memo whose summary contradicted its own body in three places, a worked example whose conclusions did not follow from its own table, a framing document citing an authority with no grounds behind it. Those are the building blocks other work stands on, and they were the ones left ungated. **Content selected for a reader is not the only content that has to be right.***
+
+**Process, for every artifact the gate runs on:**
 
 1. **Draft.** The author writes with this standard in context, class declared at the top.
-2. **Fresh-context review.** A reviewer agent that did not write the draft reads it against this standard and returns findings. The session dispatches the reviewer; it does not review its own drafts. The reviewer receives the artifact, this standard, and the declared class. For Principal-facing artifacts the review includes a cold-read lens ("mark every sentence you must re-read") and the no-advocacy lens (§5).
+2. **Fresh-context review.** A reviewer agent that did not write the draft reads it against this standard and returns findings. The session dispatches the reviewer; it does not review its own drafts. The reviewer receives the artifact, this standard, and the declared class. For Principal-facing artifacts the review includes a cold-read lens ("mark every sentence you must re-read") and the no-advocacy lens (§5). For load-bearing artifacts under trigger 2 or 3, it includes a **derivation lens**: does every conclusion follow from what the document itself shows, does every count match what the body demonstrates, and does the summary agree with the sections beneath it? That lens exists because those are the defects the exercises found in exactly this class, and they survive a register review untouched.
 3. **Integrate.** The author applies the findings.
 4. **Re-lint.** Integration is new first-draft prose, so the integrated text gets one final pass — the reviewer re-checks it, or a mechanical words-to-watch scan runs — before delivery.
 5. **Log.** One line per artifact records that the gate ran and what class of findings it caught. Each surface names its own log locus; Intent OS's is named in its annex. The accumulated log is the empirical record of whether the gate earns its cost.
 
-The gate can return a failing verdict, and a failing verdict blocks delivery until fixed. Running the gate does not by itself count as passing it. Delivering a Principal-facing or client-facing artifact without the gate is a deviation, and the session records it as a one-line friction note in its governance record (in Intent OS, a HARNESS-FRICTION capture).
+The gate can return a failing verdict, and a failing verdict blocks delivery until fixed. Running the gate does not by itself count as passing it. Delivering an artifact the gate should have run on, without running it, is a deviation, and the session records it as a one-line friction note in its governance record (in Intent OS, a HARNESS-FRICTION capture).
+
+**Merging, integrating, and hand-editing are authoring.** Text assembled from two drafts, text produced by applying findings, and text a session edits by hand are all new first-draft prose, and none of it has been read by anyone but its author. The gate applies to it on the same triggers. (Session 0339: two documents merged from already-reviewed sources were gated on this rule and both failed, one on an unsupported claim contradicting its own headline finding, the other on quotations spliced from a garbled recording and presented for approval as verbatim.)
 
 **Status.** Standing, per Principal disposition (Session 0338, wired Session 0339). The disposition rests on two results: the Session 0338 thirteen-article blind test, in which the fresh-reader arm returned findings on every draft it reviewed and caught all three factual errors, each invisible to its author; and this standard's own drafting, which failed its own rules twice under review before passing. The blind test's artifacts are named in the Intent OS annex of the home file.
 <!-- INTENT-OS-PROSE-STANDARD:END -->
