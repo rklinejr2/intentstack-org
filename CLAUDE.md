@@ -62,7 +62,7 @@ Both defects share one property that makes them durable: neither has a symptom v
 
 Every artifact declares its class in one line at the top, the way this document does. The class fixes the register.
 
-**The class sets the register. It does not decide whether the review gate runs** — §8 decides that, on consequence rather than audience.
+**The class sets the register. It does not decide whether the review gate runs** — every artifact is gated by default, and only the Principal exempts one (§8).
 
 | Class | Reader | Register |
 |---|---|---|
@@ -120,13 +120,13 @@ Two disciplines, one per direction:
 
 This section is the standard's enforcement mechanism. Register rules without an enforcement step decay into corrections — the record behind that claim is in the Intent OS annex of the home file named above.
 
-**When the gate runs: on consequence, not audience.** Run it on any artifact meeting one of three tests.
+**When the gate runs: every artifact, and the session asks rather than decides.** An artifact is any document that declares an artifact class at the top — which, per §2, is every document this practice authors. The gate is the default for all of them.
 
-1. **It leaves the session.** Anything delivered to the Principal, a client, or the public.
-2. **It is load-bearing — scaffolding, or a building block.** Other work will rest on it: a specification, an analysis that feeds a decision, a record others will cite, a document that authorizes or scopes work, a map or framing that later work is built against. If someone will act on it without re-deriving it, it is load-bearing.
-3. **It was cognitively intensive to produce.** The hard part was deciding what to say — sustained judgment, content selection under uncertainty, or reasoning that could have gone another way. Difficulty of production predicts invisible defects, because a mind that spent its effort on the reasoning has none left over to see the reasoning's gaps.
+**The session does not judge whether an artifact qualifies. It asks the Principal, and he vetoes.** That is the whole trigger. Judging invites the session to exempt its own work, and a session that has just spent its effort producing something is the worst-placed party to rule on whether the thing needs checking. Asking is a step, not an assessment, so it can be made to happen.
 
-**It does not run on genuinely ephemeral prose:** status notes, routine bookkeeping, short confirmations, mechanical logs, anything nothing else depends on.
+**The ask is compact and batched.** When artifacts are ready, surface them in a single question — each named with its class in one line — offering: gate all (the recommendation), gate all but the ones the Principal names, or gate none. One question covers however many artifacts are in hand; do not ask per document. Where no Principal is present, gate.
+
+**Three properties make a skip almost never right**, and they are why the default is yes rather than a reason to pre-filter: the artifact leaves the session; it is load-bearing, so other work will rest on it without re-deriving it; or it was cognitively intensive to produce, where the hard part was deciding what to say. Genuinely ephemeral prose — a status note, a mechanical log — is what the veto exists for.
 
 *This trigger replaced an audience-based one at Session 0339, on Principal correction and on this project's own evidence. The earlier rule exempted every session-internal artifact on the reasoning that the dispatch cost should not be spent on documents the Principal would not read. The Session 0336 and 0337 pipeline exercises then found the analytical defects concentrated in exactly those documents — a memo whose summary contradicted its own body in three places, a worked example whose conclusions did not follow from its own table, a framing document citing an authority with no grounds behind it. Those are the building blocks other work stands on, and they were the ones left ungated. **Content selected for a reader is not the only content that has to be right.***
 
