@@ -11,7 +11,7 @@ weight: 100
 
 The position on the spectrum between full **corrigibility** (agent follows all instructions without independent judgment) and full autonomy (agent acts on its own values without oversight) SHALL be treated as a measurement — a reflection of accumulated evidence about whether the agent's cultivated intent is reliable enough to warrant greater autonomy.
 
-A conformant implementation SHALL NOT treat corrigibility position as a fixed design choice. Both extremes are unsafe: full corrigibility relies entirely on the principal having perfect intent; full autonomy relies entirely on the agent having perfect values.
+A conformant implementation SHALL NOT treat corrigibility position as a fixed design choice. Both extremes are unsafe. Full corrigibility relies entirely on the principal having perfect intent. Full autonomy relies entirely on the agent having perfect values. The appropriate position for any given boundary SHALL be determined by evidence.
 
 ### 10.2 Per-Boundary Calibration
 

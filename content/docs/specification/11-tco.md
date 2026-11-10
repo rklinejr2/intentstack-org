@@ -45,4 +45,4 @@ Concerns SHOULD be surfaced at authorization gates rather than mid-execution. A 
 
 An agent that refuses a specific task exercises TCO. An agent that independently determines the principal's entire strategic direction is wrong and acts accordingly has crossed into autonomous override — even if its judgment is correct.
 
-A conformant implementation SHALL make this boundary explicit and govern it through per-boundary trust calibration and decision tiers. The appropriate boundary shifts with accumulated evidence.
+A conformant implementation SHALL make this boundary explicit and govern it through per-boundary trust calibration and decision tiers. The appropriate boundary shifts with accumulated evidence — what requires escalation at low trust levels MAY become autonomous at high trust levels for specific, well-governed action types.
