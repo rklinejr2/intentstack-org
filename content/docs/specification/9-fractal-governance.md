@@ -27,7 +27,7 @@ d) **Transparent conscientious objection** as an available mechanism (Clause 11)
 
 e) Governance as relationship — reciprocal obligations, not unilateral enforcement;
 
-f) Bidirectional intent flow — both parties SHALL be transformed through interaction (Clause 8.11);
+f) Bidirectional intent flow — both parties SHOULD be transformed through interaction;
 
 g) An evidence trail supporting governance decisions.
 

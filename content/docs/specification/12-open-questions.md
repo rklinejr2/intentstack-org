@@ -15,7 +15,7 @@ weight: 120
 
 **12.4** What does "genuine endorsement" mean for organizational intent? Whether a team, department, or enterprise can examine and endorse its intent determines how L4 (Intent Discovery) scales from individual to organizational discovery.
 
-**12.5** *Resolved in v1.1.* Bidirectional intent flow requires explicit mechanisms. See Clause 8.11.
+**12.5** Does bidirectional intent flow require explicit mechanisms in the reference model, or is it handled implicitly by existing layer interfaces?
 
 **12.6** Does "grown, not built" apply to the governance infrastructure itself? If governance structures that work must emerge from operational evidence rather than pre-configuration, the Intent Stack deploys as a framework that discovers its own appropriate configuration.
 
