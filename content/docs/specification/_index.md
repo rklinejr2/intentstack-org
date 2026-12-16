@@ -1,16 +1,16 @@
 ---
 title: "Intent Stack Governance Architecture Specification"
 weight: 1
-aliases: ["/spec/2026-06-16/"]
+aliases: ["/spec/2026-12-15/"]
 ---
 
 **A Reference Model for Governing AI Agent Behavior within Organizations**
 
 | | |
 |---|---|
-| **Document identifier** | intentstack.org/spec/2026-06-16 |
-| **Status** | Public Draft Specification, Version 1.5 |
-| **Date** | June 16, 2026 |
+| **Document identifier** | intentstack.org/spec/2026-12-15 |
+| **Status** | Public Draft Specification, Version 1.6 |
+| **Date** | December 15, 2026 |
 | **Author** | Rob Kline |
 | **License** | Creative Commons Attribution 4.0 International (CC BY 4.0) |
 
@@ -136,11 +136,12 @@ This section is informative. It does not modify any normative content in this sp
 | [**Annex A — Operational Evidence**](./annex-a/) | Informative |
 | [**Annex B — Informative References**](./annex-b/) | Informative |
 | [**Annex C — Structural Foundations**](./annex-c/) | Informative |
+| [**Annex D — Testing and Assessing This Specification**](./annex-d/) | Informative |
 
 ---
 
 *Intent Stack Governance Architecture Specification*
-*intentstack.org/spec/2026-06-16 | Public Draft Specification, Version 1.5*
+*intentstack.org/spec/2026-12-15 | Public Draft Specification, Version 1.6*
 *© 2026 Rob Kline. Licensed under CC BY 4.0.*
 
 **Version history:**
@@ -152,3 +153,4 @@ This section is informative. It does not modify any normative content in this sp
 | 1.3 | 2026-06-03 | §6.2 sharpened: existing multi-register treatment of the Constitutional source clarified to polity-sense, pluggable-floor framing. §6.2.1 added (informative exemplars). §2.4 added — four binding conformance criteria for a well-formed Constitutional floor, including deployer-binding (§2.4.4). §12.13–§12.15 added (conformance testing, composition conflicts, floor-revision legitimacy). Glossary Constitutional Intent entry updated. |
 | 1.4 | 2026-06-15 | §6.6 extended with an intra-principal value-conflict clause (F-05): where a single principal holds competing terminal values, a declared resolution principle is expressible as a Boundary, inheriting Boundaries' monotonic no-inverse protection, and SHALL NOT be resolved by holistic source-weighting. Additive — a new resolvable conflict class, no change to existing conformant implementations. NOTE added connecting the mechanism to multi-principal composition (§12.3) with the slot-generalizes / fill-does-not boundary. |
 | 1.5 | 2026-06-16 | Coupled gap-interpretation amendment (F-02 + F-08). §8.5 gains sub-requirement (b-bis): before escalating a stated-observed gap, a conformant L1 SHALL classify it as drift / aspiration / constraint-response, SHALL NOT escalate constraint-response as misalignment, and SHALL cite the constraint inventory and the traced purpose chain. §8.2 gains a constraint-inventory L4 output class (hard / soft / chosen constraints) that L1 reads at gap interpretation (F-08). §5.1 NOTE records the correspondence — a chosen constraint is a Boundary with purpose-grounding. ACW companion §10.2 gains the AA-4 corollary (same cycle). **Strengthens an existing SHALL (§8.5(b) drift detection); not additive** — conformance to v1.5 requires the discriminator; no grandfather clause (implementations claiming v1.4 are unaffected; versioned conformance governs the transition). |
+| 1.6 | 2026-12-15 | Changes from the reading of December 2026, revised after three outside reviews of earlier drafts and three readings against the whole text. Boundaries that require an act were considered and deferred (§12.16). Retirement excludes Boundaries designated self-binding (§5.1, §5.5, §12.17). Normative clauses brought in line with the limits Annex C states (§5.2, §5.3, §5.5, Annex A.3). Authority to act derives from the governing version of endorsed intent and is not enlarged by silence, missing evidence or an unendorsed statement (§7.1). Conformance Target 4 for agents, as scoped capability or as compliance in a delegation; assessment attributes in a conformance claim (§2.1, §2.3). Boundaries designated explicitly and not weighed; a Boundary holds where the work cannot be done within it (§5.1, §5.3). Retirement of a Boundary as an amendment (§5.5). Correctability, consequence and assurance assessed separately (§5.5, §11.3). Declared and independently checked observation (§5.6). Tendencies of agents as possible Emergent Intent (§6.5, §8.7). Disclosure, the return in five parts, its disposition as the gate on done, and a principal that fails (§7.1). The intent artifact, endorsement, inherited Boundaries, versions, delivery, and which version governs (§8.3). Set tests with a disposition on failure, evidence integrity, separate findings with unknowns, and the delegate's gap (§8.5). An Agent-Agent level and a short form (§9.4). What evidence applies after a change, and a trajectory that can move back (§10.3, §10.5). §12.5 resolved. Annex A.4, B and C restated on the strength of their evidence; Annex D added. **An implementation that conforms to version 1.5 does not thereby conform to version 1.6.** |

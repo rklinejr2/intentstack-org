@@ -18,3 +18,5 @@ weight: 140
 **OMG.** ["Decision Model and Notation (DMN) 1.3."](https://www.omg.org/spec/DMN/1.3/About-DMN) Object Management Group, 2019.
 
 **ISO/IEC JTC 1/SC 42.** ["Artificial Intelligence standards portfolio."](https://www.iso.org/committee/6794475.html) International Organization for Standardization.
+
+**Commander's intent and mission command.** Military doctrine and its adaptations in management writing, in which a commander states intent so that subordinates can act without further orders. U.S. Army doctrine on mission command (ADP 6-0) has commanders give subordinates their intent, the purpose of the operation, key tasks and the desired end state. Cited as a prior human tradition that shares names with three of the Intent Primitives. Doctrine's key tasks are what must be done to reach the end state; this specification's Key Tasks bound the work that is authorized. Independence is not claimed: the primitives were arrived at in conversation with an AI model whose training may include this tradition.

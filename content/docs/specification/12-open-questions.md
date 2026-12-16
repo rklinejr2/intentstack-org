@@ -15,7 +15,7 @@ weight: 120
 
 **12.4** What does "genuine endorsement" mean for organizational intent? Whether a team, department, or enterprise can examine and endorse its intent determines how L4 (Intent Discovery) scales from individual to organizational discovery.
 
-**12.5** Does bidirectional intent flow require explicit mechanisms in the reference model, or is it handled implicitly by existing layer interfaces?
+**12.5** *Resolved in v1.6.* Bidirectional intent flow requires explicit mechanisms. See Clause 7.1 (authority, disclosure and the return), Clause 8.3 (the intent artifact and its versions) and Clause 8.5.
 
 **12.6** Does "grown, not built" apply to the governance infrastructure itself? If governance structures that work must emerge from operational evidence rather than pre-configuration, the Intent Stack deploys as a framework that discovers its own appropriate configuration.
 
@@ -36,3 +36,7 @@ weight: 120
 **12.14** How are conflicts within a composed Constitutional floor resolved? When a deployer composes a floor from multiple exemplars (§6.2.1), the exemplars may conflict at points of application. This specification does not yet say how conflicts within a composed floor are resolved or which exemplar governs.
 
 **12.15** What makes revision of a Constitutional floor legitimate versus an evasion of the constraint? §2.4.4 requires the floor to bind the deployer, but a floor the deployer authored can in principle be revised by the deployer. The conditions under which a revision counts as legitimate (versus as the deployer escaping the floor) are unspecified.
+
+**12.16** Should a Boundary be able to require an act as well as prohibit one? The drafting of version 1.6 tried this and withdrew it. A Boundary that can be broken by not acting removes the safe harbor of refusal (§11.2); it lets a Boundary authorize work, which crosses into what Key Tasks decides and opens a way round the containment rule (§5.5(e)); it leaves open who bears a duty that is passed down a chain; and it lets a single chain of delegation arrive at a set that cannot be kept. The derivations of Annex C address Boundaries as prohibitions. Version 1.6 leaves Boundaries as prohibitions.
+
+**12.17** How is a self-binding Boundary ever revised? A Boundary designated self-binding, such as a chosen constraint or a declared resolution principle, is protected from its author's own later weighing (§5.1, §6.6), and version 1.6 excludes it from retirement (§5.5(c)). Whether any party or process may revise one, and on what conditions, is unspecified.

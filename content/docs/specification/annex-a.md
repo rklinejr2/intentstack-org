@@ -29,15 +29,15 @@ The claims in this specification are grounded in operational evidence from a con
 
 ### A.3 Structural Analysis Evidence
 
-Beyond operational evidence, the specification's structural claims have been validated through independent convergence analysis — a methodology in which multiple AI agents, working under analytical isolation from different theoretical traditions, independently analyze the same structural question. The methodology, findings, and evidence are documented in full in [Annex C](../annex-c/).
+Beyond operational evidence, the specification's structural claims have been examined through convergence analysis — a methodology in which multiple AI agents of one model, working under analytical isolation from different theoretical traditions, separately analyze the same structural question. The methodology, findings, and evidence are documented in full in Annex C.
 
-**Five-primitive derivation.** Seven independent derivations from seven theoretical traditions each produce the same five-element decomposition with one-to-one structural correspondence. See [Annex C.2](../annex-c/#c2-five-primitive-derivation) for the complete mapping table, per-tradition derivation summaries, and uniqueness argument.
+**Five-primitive derivation.** Seven derivations, six from theoretical traditions and one from operational practice, each produce the same five-element decomposition with one-to-one structural correspondence. See [Annex C.2](../annex-c/#c2-five-primitive-derivation) for the complete mapping table, per-tradition derivation summaries, and uniqueness argument.
 
-**Boundaries monotonicity.** Eight independent derivations from eight frameworks each conclude that Boundaries' monotonic cascade is a structural invariant, not a design choice. See [Annex C.3](../annex-c/#c3-boundaries-monotonicity) for the named mechanisms and key reasoning from each framework.
+**Boundaries monotonicity.** Eight derivations from eight frameworks each conclude that Boundaries' monotonic cascade is a structural invariant. Version 1.6 nevertheless allows retirement by amendment, as a design decision (§5.5(c)). See [Annex C.3](../annex-c/#c3-boundaries-monotonicity) for the named mechanisms and key reasoning from each framework.
 
-**Cascade shape algebraic characterization.** Three independent agents each characterized the five cascade shapes as standard algebraic constructions, and independently derived the severity ordering as a structural property of those constructions. See [Annex C.4](../annex-c/#c4-cascade-shape-algebraic-characterization) for the algebraic characterization and inverse operation analysis.
+**Cascade shape algebraic characterization.** Three agents each characterized the five cascade shapes as standard algebraic constructions, and related the severity ordering to the inverse operations of those constructions. See [Annex C.4](../annex-c/#c4-cascade-shape-algebraic-characterization) for the algebraic characterization and inverse operation analysis.
 
-**Intent unification.** Three independent mathematical agents each constructed a single formal object that captures all three characterizations of Intent (dispositional, relational, processual) simultaneously, establishing that the characterizations in I.5 are three views of one object. See [Annex C.5](../annex-c/#c5-intent-unification) for the three formalizations and their translation relationships.
+**Intent unification.** Three mathematical agents each constructed a single formal object that captures all three characterizations of Intent (dispositional, relational, processual) simultaneously, establishing that the characterizations in I.5 are three views of one object. See [Annex C.5](../annex-c/#c5-intent-unification) for the three formalizations and their translation relationships.
 
 **Machine-detectable governance violations.** The cascade shapes enable structural tests that detect governance violations without interpreting governance content — operating on shape rather than meaning. See [Annex C.6](../annex-c/#c6-machine-detectable-governance-violations) for the five structural test categories and the structure-versus-content principle.
 
@@ -47,11 +47,13 @@ Beyond operational evidence, the specification's structural claims have been val
 
 **Delegation only.** All interfaces within the implementation are delegation interfaces. The coordination interface model has not been tested in this system.
 
-**Limited duration.** Development spans weeks, not months or years. Long-duration trust development trajectories are projected from limited data.
+**Limited duration.** Development spans months, not years. Long-duration trust development trajectories are projected from limited data.
 
 **Single signal type.** Discovery currently operates through conversation only. Claims about handling email, documents, and meeting notes are architectural projections.
 
 **Self-referential environment.** The implementation governs its own development, which provides a rigorous but possibly non-generalizing test case.
+
+**One model family.** The agents that operate the implementation, the agents that produced the structural analyses of Annex C, and most of the agents that have assessed this specification are models of one family. Their agreement is not independent confirmation. Earlier drafts of the changes of version 1.6 were also reviewed by a model from outside that family; the final text was not.
 
 **Structural analysis shares a single evidence base.** All convergence analyses draw on the same operational evidence from the implementation in single-principal, delegation-only configuration. Network topology predictions beyond this configuration are theoretical. The convergence methodology — analytical isolation across independent theoretical traditions — provides structural confidence, but the underlying operational data is from one system.
 

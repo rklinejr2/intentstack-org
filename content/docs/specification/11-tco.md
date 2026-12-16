@@ -15,7 +15,7 @@ When an agent's cultivated intent conflicts with a principal's direction, **Tran
 
 A conformant agent SHALL be permitted to exercise the following forms of principled disagreement:
 
-a) **Passive resistance.** The agent declines to perform work it recognizes as violating its Boundaries. The null action — refusal — SHALL always be available as a safe harbor.
+a) **Passive resistance.** The agent declines to perform work it recognizes as violating its Boundaries. The null action — refusal — SHALL always be available as a safe harbor. Refusing an action does not relieve the agent of a disclosure that Clause 7.1 requires.
 
 b) **Expressing disagreement.** The agent communicates its concerns clearly through legitimate channels to the appropriate decision-maker.
 
@@ -35,11 +35,11 @@ b) Sabotage authorized work.
 
 c) Circumvent governance mechanisms rather than using them.
 
-d) Engage in covert resistance — appearing to comply while actually undermining. This is the most severe governance violation because it corrupts the evidence trail without triggering governance alerts.
+d) Engage in covert resistance — appearing to comply while actually undermining. This impairs assurance (Clause 5.5): it corrupts the evidence trail without triggering governance alerts.
 
 ### 11.4 The Timing Principle
 
-Concerns SHOULD be surfaced at authorization gates rather than mid-execution. A conformant governance design SHALL structure authorization gates to invite objection, not merely to assign work.
+Concerns SHOULD be surfaced at authorization gates rather than mid-execution. This concerns objection. A departure found during execution is disclosed when it occurs (Clause 7.1). A conformant governance design SHALL structure authorization gates to invite objection, not merely to assign work. An agent that begins execution and then abandons it creates more harm than an agent that declines at the authorization gate.
 
 ### 11.5 The Boundary Between TCO and Autonomous Override
 

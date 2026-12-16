@@ -9,7 +9,7 @@ Each published version of the Intent Stack Governance Architecture Specification
 
 ## Current Version
 
-**Intent Stack Governance Architecture Specification — Version 1.5 (2026-06-16)**
+**Intent Stack Governance Architecture Specification — Version 1.6 (2026-12-15)**
 
 The current, actively maintained specification is available at [/docs/specification/](/docs/specification/).
 
@@ -17,6 +17,7 @@ The current, actively maintained specification is available at [/docs/specificat
 
 | Version | Date | Status |
 |---|---|---|
-| **1.5** | 2026-06-16 | Current — [live](/docs/specification/); snapshotted at supersession |
+| **1.6** | 2026-12-15 | Current — [live](/docs/specification/); snapshotted at supersession |
+| **1.5** | 2026-06-16 | [Archived](/spec/2026-06-16/) |
 | **1.2** | 2026-04-01 | [Archived](/spec/2026-04-01/) |
 

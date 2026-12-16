@@ -43,7 +43,7 @@ While the structural pattern is invariant, its expression varies by boundary. Im
 
 ### 9.4 Instantiation Levels
 
-The fractal pattern instantiates at seven identified levels:
+The fractal pattern instantiates at eight identified levels:
 
 | Level | Description | Dominant Interface Type |
 |---|---|---|
@@ -53,6 +53,9 @@ The fractal pattern instantiates at seven identified levels:
 | Organizational | Enterprise AI deployment governance | Delegation + coordination |
 | Team | Department or project-level governance | Delegation + coordination |
 | Individual Principal-Agent | Single human directing AI agent(s) | Delegation |
+| Agent-Agent | An agent directing other agents under a principal's intent | Delegation |
 | Model | Constitutional AI substrate — below this specification's scope | N/A |
 
 A conformant Governance Architecture SHALL be deployable at Organizational, Team, and Individual Principal-Agent levels at minimum.
+
+At the Agent-Agent level the directing agent SHALL pass down every Boundary it received, unchanged, together with the party that established it. The directing agent SHALL pass down the Purpose it received and MAY narrow it under Clause 5.5(a). At an interface where no action is irreversible and the work can be redone at little cost, each primitive MAY be stated in a sentence. The short form SHALL NOT reduce what Clause 7.1 requires to be disclosed when it occurs. A conformant implementation SHALL say which interfaces it treats this way. This level is required wherever an agent directs other agents. Where a directing agent records the disposition of a return (Clause 7.1), the directing agent does not thereby become the accountable owner of the work; accountability stays with the principals above it. Clause 8.3 requires the establishing party to be named at every level, not only this one. How delegation between agents is orchestrated is the subject of the BPM/Agent Stack specification; this level concerns the intent that passes.

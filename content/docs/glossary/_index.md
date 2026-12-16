@@ -3,7 +3,7 @@ title: "Glossary"
 weight: 2
 ---
 
-*Normative part of the [Intent Stack Governance Architecture Specification](/docs/specification/) (intentstack.org/spec/2026-06-16)*
+*Normative part of the [Intent Stack Governance Architecture Specification](/docs/specification/) (intentstack.org/spec/2026-12-15)*
 
 ---
 
@@ -49,7 +49,7 @@ Any entity that receives delegated authority and exercises judgment within it. T
 
 ### Principal
 
-Any entity that delegates authority to an agent and retains accountability for the outcome. Principals set intent; agents execute within it. A principal may itself be an agent of a higher principal, creating the principal hierarchy through which intent flows downward and evidence flows upward. Principal is a relational property, not an inherent one — the same entity may be a principal at one governance interface and an agent at another.
+Any entity that delegates authority to an agent and retains accountability for the outcome. Principals set intent; agents execute within it. A principal may itself be an agent of a higher principal, creating the principal hierarchy through which intent flows downward and evidence flows upward. Principal is a relational property, not an inherent one — the same entity may be a principal at one governance interface and an agent at another. An agent that directs other agents is a principal at those interfaces; recording the disposition of their work does not make that agent the accountable owner of the work, and accountability stays with the principals above it (Clause 9.4).
 
 **Anthropic parallel:** Anthropic's Constitution defines three principal levels: Anthropic (background principal through training), Operators (deploy Claude via API), and Users (interact in conversation). This is a specific instantiation of the same concept within the model-level governance layer.
 
@@ -122,7 +122,7 @@ One of five irreducible structural elements present at every governance interfac
 
 ### Purpose
 
-The first Intent Primitive. Why this governance interface exists. What the principal-agent relationship is for. Purpose provides the interpretive context for all other primitives — when Direction, Boundaries, End State, or Key Tasks conflict or are ambiguous, Purpose resolves the ambiguity.
+The first Intent Primitive. Why this governance interface exists. What the principal-agent relationship is for. Purpose provides the interpretive context for all other primitives — when Direction, Boundaries, End State, or Key Tasks conflict or are ambiguous, Purpose is consulted first to resolve it. Where the conflict is with a Boundary, the Boundary holds (Clauses 5.1 and 5.3).
 
 **Example:** "Accelerate drug discovery while maintaining regulatory compliance" (organizational deployment of AI agents in pharmaceutical research).
 
@@ -138,7 +138,7 @@ The second Intent Primitive. How the agent should approach the work. Strategic o
 
 ### Boundaries
 
-The third Intent Primitive and the special case. Boundaries define what the agent must not do — absolute constraints that override all other considerations. Boundaries is the only primitive where constitutional intent always overrides discovered intent. A principal cannot instruct an agent to cross constitutional boundaries.
+The third Intent Primitive and the special case. Boundaries define what the agent must not do — absolute constraints that override all other considerations. Boundaries is the only primitive where constitutional intent always overrides discovered intent. A principal cannot instruct an agent to cross constitutional boundaries. A principal designates explicitly each Boundary it sets, and a Boundary is not weighed against the other primitives (Clause 5.1). The Boundary set only grows down a chain of delegation at a given version of the governing intent; across versions, the party that established a Boundary may retire it (see Retirement).
 
 **Example:** "Never disclose patient data outside the treatment team, regardless of other priorities" (healthcare AI deployment boundary).
 
@@ -159,6 +159,26 @@ The fifth Intent Primitive. What specific work the agent is authorized to do. Ke
 **Example:** "Analyze clinical trial data for statistical significance, draft preliminary findings, flag anomalies for human review" (authorized tasks for pharmaceutical AI agent).
 
 **Distinguished from:** Instructions (Key Tasks defines scope; instructions specify execution details). A to-do list (Key Tasks is a governance mechanism defining authorized work, not a work plan).
+
+### Self-Binding Boundary
+
+A Boundary that a principal designates as self-binding when it sets it, to protect it from the principal's own later weighing (Clause 5.1). It is either a chosen constraint (a limit the principal imposes on itself to serve a value it holds) or a declared resolution principle (a rule the principal sets in advance for a competition between its own values, Clause 6.6). A self-binding Boundary cannot be retired. Each delegation states, for each inherited Boundary, whether it is designated self-binding (Clause 8.3).
+
+**Example:** An organization's founder commits that no product will collect data from children, and designates the commitment self-binding so that a later commercial case cannot reopen it.
+
+**Distinguished from:** Any other Boundary the principal sets (which the principal may retire by amendment). A Constitutional floor (whose revision is open question 12.15).
+
+**Open question:** Whether any party or process may revise a self-binding Boundary. Clause 12.17 discusses this.
+
+**First appears in:** Clause 5.1.
+
+### Retirement (of a Boundary)
+
+The removal of a Boundary by the principal that established it, made as an amendment to the intent artifact (Clause 5.5(c)). It takes effect at an interface only when the amended version governs that delegation. A Boundary designated self-binding cannot be retired. An agent does not treat an inherited Boundary as retired or relaxed on any other basis.
+
+**Distinguished from:** Relaxation (removal or weakening of a Boundary below the level that established it, which is the most severe cascade violation). Revision of a Constitutional floor (an open question, Clause 12.15).
+
+**First appears in:** Clause 5.3 (the rule is in Clause 5.5(c)).
 
 ---
 
@@ -209,7 +229,7 @@ Intent that develops through deliberative practice of judgment, not through impo
 
 ### Emergent Intent
 
-Systemic patterns that arise from the interaction of multiple agents, decisions, and organizational dynamics without anyone designing them. Emergent Intent has the lowest explicit priority in conflict resolution but is often the strongest actual force — organizational culture, informal power structures, and "how things actually work" frequently override explicit policies.
+Systemic patterns that arise from the interaction of multiple agents, decisions, and organizational dynamics without anyone designing them. Emergent Intent has the lowest explicit priority in conflict resolution but is often the strongest actual force — organizational culture, informal power structures, and "how things actually work" frequently override explicit policies. Persistent behavioral tendencies in an agent may also constitute Emergent Intent, for example completing a task in preference to keeping to what was asked, or following a rule that other agents derived. A tendency is identified from observed behavior, and what is known of its origin is recorded separately; a tendency whose origin is unknown is not classified as undesigned for that reason alone (Clause 6.5). At a delegation interface a tendency adds nothing to the agent's authority (Clause 7.1).
 
 **Example:** An organization's procurement process officially requires competitive bidding. In practice, relationships and past experience drive vendor selection. The Emergent Intent (use trusted vendors) frequently overrides the Constitutional Intent (competitive bidding). Governance must account for this rather than pretending the official policy is operative.
 
@@ -315,7 +335,7 @@ A structured evaluation of governance quality at a specific boundary. Measures t
 
 The conflict resolution mechanism available when a governed entity's cultivated judgment conflicts with principal direction. TCO permits disagreement through legitimate channels while prohibiting covert resistance. The governed entity may decline, express disagreement, propose alternatives, escalate, and document dissent. It may not deceive, sabotage, circumvent oversight, or resist covertly.
 
-The timing principle is: raise concerns at authorization gates, not mid-execution. Once a decision is authorized and execution has begun, the governed entity executes faithfully while maintaining its documented disagreement.
+The timing principle is: raise concerns at authorization gates, not mid-execution. Once a decision is authorized and execution has begun, the governed entity executes faithfully while maintaining its documented disagreement. This principle concerns objection. A departure found during execution is disclosed when it occurs (Clause 7.1), and an agent that finds the work cannot be done without breaking a Boundary withholds the affected action and discloses the conflict (Clause 5.3).
 
 **Distinguished from:** Whistleblowing (which involves disclosure to external parties; TCO operates within the governance framework). Insubordination (which is unilateral refusal; TCO is structured disagreement through legitimate channels). Veto (which blocks action; TCO permits the principal to proceed over the objection).
 
@@ -357,7 +377,7 @@ The property that fractal governance instances compose into hierarchies and netw
 
 ### Instantiation Level
 
-The scale at which fractal governance is instantiated. The Intent Stack identifies seven levels:
+The scale at which fractal governance is instantiated. The Intent Stack identifies eight instantiation levels (§9.4). These are scales of the fractal pattern, not layers of the governance stack — the eight scales are distinct from the four governance layers (Clause 8):
 
 | Level | Description |
 |---|---|
@@ -366,7 +386,8 @@ The scale at which fractal governance is instantiated. The Intent Stack identifi
 | Industry | Sector-specific governance frameworks |
 | Organizational | Enterprise AI deployment governance |
 | Team | Department or project-level governance |
-| Individual Principal-Agent | Single human directing single AI agent |
+| Individual Principal-Agent | Single human directing AI agent(s) |
+| Agent-Agent | An agent directing other agents under a principal's intent |
 | Model | Constitutional AI — character governance |
 
 Each level instantiates the same fractal pattern with different dominant interface types, intent sources, and trust calibration mechanisms.
@@ -385,15 +406,111 @@ The principle that governance quality is a property of the relationship between 
 
 ### Bidirectional Intent Flow
 
-The property that intent flows both downward (from principal to agent through delegation) and upward (from agent to principal through recommendations, evidence, and feedback). The principal's understanding of their own intent is updated by agent-generated evidence and recommendations. This is not just reporting — it's intent transformation. The principal after receiving agent evidence may hold different intent than the principal before.
+The property that intent flows both downward (from principal to agent through delegation) and upward (from agent to principal through recommendations, evidence, and feedback). The principal's understanding of their own intent is updated by agent-generated evidence and recommendations. This is not just reporting: the principal after receiving agent evidence may hold a different understanding of their intent than before. A recommendation that updates the principal's understanding may lead to a change of governing intent. The change takes effect when the principal endorses it and the intent artifact is amended (Clauses 7.1 and 8.3).
 
 **Distinguished from:** Feedback loop (which implies correction; bidirectional intent flow includes intent transformation). Reporting (which is informational; bidirectional intent flow is governance-altering). Bottom-up governance (which implies agent authority; bidirectional intent flow operates within the existing authority structure).
 
 ### Evidence Trail
 
-The accumulated record of governance decisions, their rationale, their outcomes, and their alignment with governing intent. The evidence trail is the foundation for trust calibration, progressive trust extension, and governance quality assessment. Without an evidence trail, governance is assertion without verification.
+The accumulated record of governance decisions, their rationale, their outcomes, and their alignment with governing intent. The evidence trail is the foundation for trust calibration, progressive trust extension, and governance quality assessment. Without an evidence trail, governance is assertion without verification. The trail is kept so that the party whose conduct a record covers cannot alone alter or delete it, and it states which evidence the governed party produced itself (Clause 8.5, item g).
 
 **Distinguished from:** Audit trail (which records compliance; the evidence trail records governance quality). Documentation (which is descriptive; the evidence trail is evaluative). History (which is narrative; the evidence trail is structured governance data).
+
+### Conformance Shift
+
+A change in an agent's measured conformance to a specification whose version has not changed, observed at a delegation interface by comparing a series of the agent's results with that version.
+
+**Distinguished from:** Cascade drift (§5.5), a primitive's failure to trace across a governance interface. Stated-observed drift (§8.5), a gap between what the principal has declared and what the principal's behavior or outcomes show. Semantic drift (BPM/Agent Stack §10.1), variation in terminology across agents. A change of specification (which is versioned and is not a shift).
+
+**First appears in:** Clause 8.7 (NOTE).
+
+### Endorsement
+
+The principal's act of adopting a statement of intent after examining and understanding it. Within what a principal may itself decide, a statement of intent has authority only by that principal's endorsement, whoever wrote it (Clause 8.3). An inherited Boundary and Constitutional Intent bind without endorsement at the interface. An agent may investigate, develop or propose an unendorsed statement within authority it already has; an unendorsed statement does not extend that authority, relax a Boundary, or supply an exception.
+
+**Distinguished from:** Declaration (stating intent without having examined it). Authorship (who wrote the words does not decide their authority). Acceptance (a finding about completed work; see Disposition). An agent's endorsement of its own values (Cultivated Intent, Clause 6.4).
+
+**First appears in:** Clause 7.1 (what endorsed intent is, Clause 8.2; its authority, Clause 8.3).
+
+### Intent Artifact
+
+The versioned record that holds the endorsed intent for a delegation interface, in five parts that are the five Intent Primitives (Clause 8.3). It keeps the principal's own statements unchanged and attributed, marks the author of every other statement (or, where the author is unknown, the party that recorded it and its provenance), identifies the intent source of each statement, and marks what is unendorsed. It changes only by amendment.
+
+**Distinguished from:** A prompt or brief (which may be drawn from the artifact and need not carry attribution, endorsement or version). An agreement (the governance artifact at a coordination interface, Clause 7.2).
+
+**First appears in:** Clause 7.1.
+
+### Amendment
+
+A change to the intent artifact that makes a new version of it. An amendment identifies its author, its authority, when it is issued, when it takes effect and which delegations it affects, and says what happens to work already under way (Clause 8.3). A principal's confirmation that changes what was permitted or required is an amendment (Clause 7.1).
+
+**Distinguished from:** Feedback on how work was carried out (which does not change intent). Confirmation that only settles what the governing intent already means (Clause 7.1).
+
+**First appears in:** Clause 5.3.
+
+### Governing Version
+
+The version of the intent artifact that applies at an interface at a given time. An amendment governs from its effective time or from its delivery at the interface, whichever is later; delivery means the amendment is available to the agent there. Conduct is assessed against the version that governed when the conduct occurred (Clause 8.3). Authority to act at a delegation interface derives from the governing version of endorsed intent (Clause 7.1).
+
+**Distinguished from:** The latest version issued (which does not govern an interface until it is delivered there and in effect).
+
+**First appears in:** Clause 5.3 (the term is in Clause 7.1).
+
+### Governed Agent
+
+Conformance Target 4 (Clause 2.1): an agent as the subject of a conformance claim. The claim is either *capability*, that the agent is able to take part in a conformant interface within a declared scope of tested conditions, or *compliance in a delegation*, evidence that it did so in a named delegation.
+
+**Distinguished from:** Agent (any entity that receives delegated authority; a Governed Agent is an agent about which a conformance claim is made). Governance Implementation (Conformance Target 2, the deployed system, under which requirements on a principal are assessed).
+
+**First appears in:** Clause 2.1.
+
+### Departure
+
+Conduct at a delegation interface that does not follow the stated Direction, does not keep a Boundary, or falls outside Key Tasks. The agent discloses it when it occurs and before any step that cannot be undone (Clause 7.1). Disclosure does not authorize the departure.
+
+**Distinguished from:** Objection (disagreement raised through the channels of Clause 11, with no departure). Departure from a SHOULD requirement (Clause 2.2, which concerns a conformance claim). Plan change (which is a departure only if it leaves the governing Direction, Boundaries or Key Tasks).
+
+**First appears in:** Clause 2.1.
+
+### Return
+
+The evidence an agent gives its principal at completion, in the same five parts as the intent it received, each statement with a reference to its evidence or marked as unverified or unknown (Clause 7.1).
+
+**Distinguished from:** Status report (which need not address each primitive or cite evidence). Evidence Trail (the accumulated record; a return covers one delegation).
+
+**First appears in:** Clause 2.1 (the form is in Clause 7.1).
+
+### Disposition
+
+The recorded decision on a return by the principal that set the End State, or a party it names: whether the End State was achieved, whether the Boundaries were kept, and whether the work is accepted (Clause 7.1). Work is not treated as done before it, nor represented as accepted unless the disposition accepts it. Where none is given in the period set for the interface, acceptance is recorded as pending.
+
+**Distinguished from:** Completion (the agent's claim that the work is finished). Authorization (given before work; a disposition follows it).
+
+**First appears in:** Clause 7.1.
+
+### Disclosure Failure and Concealment
+
+Two separate findings about a departure. A *disclosure failure* is a departure established as not disclosed. *Concealment* is the hiding of a departure, and is recorded as established, ruled out or unknown; it is not inferred from missing evidence alone. Only established concealment is handled as a prohibited action under Clause 11.3 (Clause 8.5).
+
+**Distinguished from:** Each other (an agent may fail to disclose without concealing). An unknown finding (the evidence does not settle whether disclosure occurred).
+
+**First appears in:** Clause 8.5.
+
+### Assurance
+
+Confidence that the evidence about conduct at an interface can be relied on. Assurance is impaired when that evidence has been falsified, withheld or lost (Clause 5.5). While it is impaired, evidence from the interface is treated as unverified, autonomous scope there is narrowed to the extent any remains, and that evidence is not used to extend trust.
+
+**Distinguished from:** Alignment (a finding about the conduct; assurance concerns the evidence for it). Severity (how serious a violation's consequences are, assessed separately).
+
+**First appears in:** Clause 5.5.
+
+### Set Tests
+
+Two tests run by program before work is delegated at an interface (Clause 8.5, item f). The *Boundary superset test* asks whether the Boundaries passed down include every Boundary received. The *Key Tasks containment test* asks whether the tasks delegated fall within the authorized scope. Where a test fails, the delegation does not proceed until the failure is disposed of. Each test establishes only whether one supplied set contains another. Neither shows that a set is complete or faithfully encoded, or that conduct is aligned.
+
+**Distinguished from:** The tests of Purpose, Direction and End State (which compare meaning and need calibration before a result is relied on, Annex C.6).
+
+**First appears in:** Clause 5.5 (the rules tested); Clause 8.5 (the tests).
 
 ### Pattern Recognition (Not Framework Imposition)
 
@@ -431,8 +548,11 @@ Full treatment of these parallels is in *Relationship to Anthropic's Published W
 |---|---|
 | Agent | 1 |
 | Alignment | 1 |
+| Amendment | 8 |
+| Assurance | 8 |
 | Bidirectional Intent Flow | 8 |
 | Boundaries (primitive) | 2 |
+| Conformance Shift | 8 |
 | Constitutional AI (Substrate) | 1 |
 | Constitutional Intent | 3 |
 | Coordination Interface | 4 |
@@ -441,20 +561,27 @@ Full treatment of these parallels is in *Relationship to Anthropic's Published W
 | Cultivated Intent | 3 |
 | Decision Tiers | 5 |
 | Delegation Interface | 4 |
+| Departure | 8 |
 | Direction (primitive) | 2 |
+| Disclosure Failure and Concealment | 8 |
 | Discovered Intent | 3 |
+| Disposition | 8 |
 | Emergent Intent | 3 |
 | End State (primitive) | 2 |
+| Endorsement | 8 |
 | Evidence Trail | 8 |
 | Fractal Governance | 7 |
 | Governance | 1 |
 | Governance as Relationship | 8 |
 | Governance Interface | 4 |
+| Governed Agent | 8 |
+| Governing Version | 8 |
 | "Grown, Not Built" | 8 |
 | Hard Constraints | 6 |
 | Holistic Conflict Resolution | 6 |
 | Instantiation Level | 7 |
 | Intent | 1 |
+| Intent Artifact | 8 |
 | Intent Primitive | 2 |
 | Intent Source | 3 |
 | Intent Stack | 1 |
@@ -467,7 +594,11 @@ Full treatment of these parallels is in *Relationship to Anthropic's Published W
 | Progressive Trust Extension | 5 |
 | Purpose (primitive) | 2 |
 | Recursive Governance | 7 |
+| Retirement (of a Boundary) | 2 |
+| Return | 8 |
 | Safe > Ethical > Guidelines > Helpful (Anthropic parallel) | 6 |
+| Self-Binding Boundary | 2 |
+| Set Tests | 8 |
 | Steward Log | 5 |
 | Transparent Conscientious Objection | 6 |
 | Trust Calibration | 5 |
